@@ -1,0 +1,4 @@
+windows:
+  links:
+    .pwsh/profile.d/gsudo.ps1: ~/.config/powershell/profile.d/gsudo.ps1
+  installs: winget install -e --id gerardog.gsudo

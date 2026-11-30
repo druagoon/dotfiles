@@ -1,6 +1,7 @@
 windows:
-  # links:
-  #   config.json: ~/.config/scoop/config.json
+  links:
+    # config.json: ~/.config/scoop/config.json
+    .pwsh/profile.d/scoop.ps1: ~/.config/powershell/profile.d/scoop.ps1
   installs: |-
     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
     Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression

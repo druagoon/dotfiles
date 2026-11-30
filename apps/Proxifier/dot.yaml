@@ -1,0 +1,4 @@
+windows:
+  links:
+    .pwsh/profile.d/proxifier.ps1: ~/.config/powershell/profile.d/proxifier.ps1
+  installs: winget install -e --id VentoByte.Proxifier

@@ -2,6 +2,7 @@
   "proxy": "127.0.0.1:7890",
   "scoop_repo": "https://github.com/ScoopInstaller/Scoop",
   "scoop_branch": "master",
+  "use_sqlite_cache": false,
   "aria2-enabled": true,
   "aria2-fallback-enabled": true,
   "aria2-warning-enabled": false,

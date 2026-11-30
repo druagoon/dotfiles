@@ -1,4 +1,6 @@
 windows:
+  links:
+    .pwsh/profile.d/winget.ps1: ~/.config/powershell/profile.d/winget.ps1
   installs: |-
     winget settings --enable ProxyCommandLineOptions
     winget settings set DefaultProxy http://127.0.0.1:7890

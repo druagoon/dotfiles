@@ -1,0 +1,4 @@
+windows:
+  links:
+    .pwsh/profile.d/posh-git.ps1: ~/.config/powershell/profile.d/posh-git.ps1
+  installs: scoop install posh-git

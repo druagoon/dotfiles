@@ -1,3 +1,7 @@
+global:
+  links:
+    .pwsh/profile.d/90-starship.ps1: ~/.config/powershell/profile.d/90-starship.ps1
+
 windows:
   links:
     starship.toml: ~/.config/starship.toml

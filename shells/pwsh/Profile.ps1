@@ -1,50 +1,18 @@
-# 设置语言为英文（美国）
+# Set locale to US English UTF-8
 $env:LANG = "en_US.UTF-8"
 $env:LC_ALL = "en_US.UTF-8"
 $env:LC_MESSAGES = "en_US.UTF-8"
 
-# 设置字符集为 UTF-8
+# Set console and file I/O encoding to UTF-8
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
 $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Set-Content:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Add-Content:Encoding'] = 'utf8'
 
+# Proxy defaults
 $env:HTTP_PROXY = "http://127.0.0.1:7890"
 $env:HTTPS_PROXY = "http://127.0.0.1:7890"
 $env:NO_PROXY = "localhost,127.0.0.1"
-
-# # 获取配置文件目录
-# $profileDirectory = Split-Path -Path $PROFILE
-
-# # 构建 "Modules" 目录的完整路径
-# $modulesPath = Join-Path -Path $profileDirectory -ChildPath "Modules"
-
-# # 确保 "Modules" 目录存在，如果不存在则创建它
-# if (!(Test-Path -Path $modulesPath -PathType Container)) {
-#     New-Item -ItemType Directory -Path $modulesPath -Force | Out-Null
-# }
-
-# # 获取现有的 PSModulePath
-# $existingPSModulePath = $env:PSModulePath
-
-# # 检查新的 Modules 路径是否已经存在于 PSModulePath 中，避免重复
-# if ($existingPSModulePath -notcontains $modulesPath) {
-#     # 构建新的 PSModulePath 字符串
-#     $env:PSModulePath = "$modulesPath$([System.IO.Path]::PathSeparator)$existingPSModulePath"
-# }
-
-# # 可选：打印新的 PSModulePath 以进行验证
-# Write-Host "PSModulePath updated to: $($env:PSModulePath)"
-
-function wingot {
-    param (
-        [Parameter(ValueFromRemainingArguments = $true)]
-        $options
-    )
-
-    # Microsoft.Winget.Client.exe @options --proxy http://127.0.0.1:7890
-    winget @options --proxy http://127.0.0.1:7890
-}
 
 function mklink {
     param (
@@ -54,7 +22,6 @@ function mklink {
 
     try {
         New-Item -ItemType SymbolicLink -Path $Destination -Target $Source -Force
-        # Write-Host "Successfully created symbolic link: '$Destination' -> '$Source'"
     }
     catch {
         Write-Error "Failed to create symbolic link: $($_.Exception.Message)"
@@ -62,11 +29,11 @@ function mklink {
 }
 
 function clhist {
-    # 1. 清除当前会话历史
+    # Clear current session history
     Clear-History
     [Microsoft.PowerShell.PSConsoleReadLine]::ClearHistory()
 
-    # 2. 立刻清空历史文件（如果存在）
+    # Clear persisted history file if present
     $historyFile = (Get-PSReadLineOption).HistorySavePath
     if (Test-Path $historyFile) {
         Set-Content $historyFile ""
@@ -75,66 +42,101 @@ function clhist {
     Write-Host "History Cleaned"
 }
 
-function Get-ExecutableFileNames {
-    param(
-        [string]$Path = "."
+function Get-CachedInitPath {
+    <#
+    .SYNOPSIS
+        Generates or returns a cached PowerShell init script for an external CLI tool.
+
+    .DESCRIPTION
+        Resolves the target executable (including Scoop .shim targets), runs the init
+        command when the cache file is missing or older than the binary's UTC last-write
+        time, writes the expanded script with a metadata header into ~/.cache/pwsh/<Name>.ps1,
+        and returns the cache file path for dot-sourcing in the caller's scope.
+
+        Returns $null if the command is not installed on PATH.
+
+    .PARAMETER Name
+        Cache filename stem (without .ps1 extension) under ~/.cache/pwsh.
+
+    .PARAMETER Command
+        Executable name to locate on PATH and track for cache invalidation.
+
+    .PARAMETER Arguments
+        Arguments passed to the executable to produce the init script on stdout.
+
+    .EXAMPLE
+        if ($cacheFile = Get-CachedInitPath -Name 'starship' -Command 'starship' -Arguments @('init', 'powershell', '--print-full-init')) {
+            . $cacheFile
+        }
+
+    .EXAMPLE
+        if ($cacheFile = Get-CachedInitPath -Name 'sfsu' -Command 'sfsu' -Arguments @('hook')) {
+            . $cacheFile
+        }
+    #>
+    param (
+        [Parameter(Mandatory)]
+        [string]$Name,
+
+        [Parameter(Mandatory)]
+        [string]$Command,
+
+        [Parameter(Mandatory)]
+        [string[]]$Arguments
     )
 
-    $files = fd `
-        --type f `
-        -e exe `
-        -e com `
-        -e bat `
-        -e cmd `
-        . $Path
-
-    # 提取文件名、去重、排序
-    $names = $files |
-    ForEach-Object {
-        [System.IO.Path]::GetFileName($_)
-    } |
-    Sort-Object -Unique
-
-    # 1. 输出原始路径
-    Write-Host "Files:"
-    $files | ForEach-Object {
-        $_
+    $cmd = @(Get-Command $Command -CommandType Application -ErrorAction SilentlyContinue)[0]
+    if (-not $cmd) {
+        return $null
     }
 
-    # 2. 输出排序后的文件名
-    Write-Host "`nSorted Result:"
-    $names
-
-    # 3. 输出分号+换行分隔结果
-    Write-Host "`nJoined Result:"
-    $names |
-    ForEach-Object {
-        if ($_ -match '[\s;`"$&|<>*?()]') {
-            '"' + $_.Replace('"', '\"') + '"'
+    # Resolve Scoop .shim target so cache invalidates when the underlying binary updates
+    $sourcePath = $cmd.Source
+    $shimPath = [System.IO.Path]::ChangeExtension($sourcePath, '.shim')
+    if ([System.IO.File]::Exists($shimPath)) {
+        foreach ($line in [System.IO.File]::ReadLines($shimPath)) {
+            if ($line -match '^\s*path\s*=\s*"?([^"]+)"?\s*$') {
+                $target = $Matches[1]
+                if ([System.IO.File]::Exists($target)) {
+                    $sourcePath = $target
+                }
+                break
+            }
         }
-        else {
-            $_
+    }
+
+    $cacheRoot = [System.IO.Path]::Combine($HOME, '.cache', 'pwsh')
+    $cacheFile = [System.IO.Path]::Combine($cacheRoot, "$Name.ps1")
+    $needsRefresh = -not [System.IO.File]::Exists($cacheFile) -or (
+        [System.IO.File]::GetLastWriteTimeUtc($sourcePath) -gt [System.IO.File]::GetLastWriteTimeUtc($cacheFile)
+    )
+
+    if ($needsRefresh) {
+        if (-not [System.IO.Directory]::Exists($cacheRoot)) {
+            [System.IO.Directory]::CreateDirectory($cacheRoot) | Out-Null
         }
-    } |
-    Join-String -Separator ";`n"
+
+        $cmdLine = "$Command $($Arguments -join ' ')"
+        $body = (& $sourcePath @Arguments) -join "`n"
+        $header = @(
+            "# Generated by: $cmdLine"
+            "# Source: $sourcePath"
+            "# Generated at: $([DateTime]::UtcNow.ToString('o'))"
+            ""
+        ) -join "`n"
+
+        [System.IO.File]::WriteAllText($cacheFile, $header + $body, [System.Text.UTF8Encoding]::new($false))
+    }
+
+    return $cacheFile
 }
 
-# enable completion in current shell, use absolute path because PowerShell Core not respect $env:PSModulePath
-$ScoopCompletion = "$($(Get-Item $(Get-Command scoop.ps1).Path).Directory.Parent.FullName)\modules\scoop-completion"
-if (Test-Path "$ScoopCompletion") {
-    Import-Module "$ScoopCompletion"
-}
-if (Get-Module -ListAvailable -Name gsudoModule) {
-    Import-Module gsudoModule
-}
-if (Get-Module -ListAvailable -Name posh-git) {
-    Import-Module posh-git
-    $GitPromptSettings.EnablePromptStatus = $false
-    $GitPromptSettings.EnableFileStatus = $false
-}
-if (Get-Module -ListAvailable -Name git-aliases) {
-    Import-Module git-aliases -DisableNameChecking
-}
-if (Get-Command starship -ErrorAction SilentlyContinue) {
-    Invoke-Expression (&starship init powershell)
+# Load drop-in profile snippets from ~/.config/powershell/profile.d
+$profileD = [System.IO.Path]::Combine($HOME, '.config', 'powershell', 'profile.d')
+if ([System.IO.Directory]::Exists($profileD)) {
+    $scripts = [System.IO.Directory]::GetFiles($profileD, '*.ps1')
+    [Array]::Sort($scripts, [System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($script in $scripts) {
+        . $script
+    }
 }
