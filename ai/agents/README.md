@@ -8,6 +8,6 @@ They mirror the English files' relative paths and filenames without a language s
 Keep translations synchronized when changing the English files; the English originals take precedence.
 
 rotz deploys the English entry and guides according to `dot.yaml`, and agent hosts are expected to allow read access to `~/.agents`.
-Runtime guide references use `~/.agents/guides/engineering.md`.
+Runtime guide references use paths under `~/.agents/guides/` (for example, `~/.agents/guides/engineering.md`).
 `~` denotes the user's home directory and must be expanded to an absolute path before reading.
 Chinese translations retain these English runtime references and are not deployed as runtime instructions.

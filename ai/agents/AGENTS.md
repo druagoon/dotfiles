@@ -51,4 +51,5 @@
 ## On-Demand Guides
 
 - Read `~/.agents/guides/engineering.md` (expanding `~` to the user's home directory) for non-trivial architecture or design work, multi-module refactoring, complex root-cause debugging, or design review; skip it for routine edits, straightforward features, and simple queries.
-- Load it before finalizing plans, implementing, or concluding reviews, reassessing if scope expands; if unreadable, continue with these defaults and note the failure only when relevant.
+- Read `~/.agents/guides/python.md` (expanding `~`) for non-trivial Python implementation, refactoring, code review, or new Python project setup; skip it for trivial edits or non-Python work.
+- Load applicable guides before finalizing plans, implementing, or concluding reviews, reassessing if scope expands; if unreadable, continue with these defaults and note the failure only when relevant.

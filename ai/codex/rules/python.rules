@@ -108,6 +108,7 @@ prefix_rule(
             "mypy",
             "pytest",
             "ruff",
+            "ty",
         ],
     ],
     decision = "allow",
@@ -117,6 +118,7 @@ prefix_rule(
         "mypy src",
         "pytest -q",
         "ruff check --fix .",
+        "ty check",
     ],
 )
 
@@ -194,6 +196,7 @@ prefix_rule(
             "mypy",
             "pytest",
             "ruff",
+            "ty",
             "unittest",
             "venv",
         ],
