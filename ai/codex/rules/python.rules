@@ -98,6 +98,17 @@ prefix_rule(
     ],
 )
 
+prefix_rule(
+    pattern = [
+        "uvx",
+    ],
+    decision = "allow",
+    match = [
+        "uvx ruff check .",
+        "uvx --from httpie http --version",
+    ],
+)
+
 # Preserve direct formatter, type-checker, and test-runner approvals.
 
 prefix_rule(

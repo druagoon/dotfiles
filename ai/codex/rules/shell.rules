@@ -1,8 +1,10 @@
 # Prefixes also allow trailing arguments. Do not broadly allow tools with write
-# or execution modes, such as find, sed, awk, rg, xargs, or shell interpreters.
+# or execution modes, such as sed, awk, xargs, or shell interpreters.
+# fd, find, and rg are explicitly allowed despite execution/preprocessor flags
+# (e.g., find -exec, fd -x/-X, rg --pre).
 # These approvals do not replace the filesystem sandbox.
 
-# File contents, directory listings, metadata, and text searches.
+# File contents, directory listings, metadata, and file/text searches.
 prefix_rule(
     pattern = [
         [
@@ -11,6 +13,8 @@ prefix_rule(
             "cmp",
             "dirname",
             "du",
+            "fd",
+            "find",
             "grep",
             "head",
             "hexdump",
@@ -20,6 +24,7 @@ prefix_rule(
             "pwd",
             "readlink",
             "realpath",
+            "rg",
             "stat",
             "strings",
             "tail",
