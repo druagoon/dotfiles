@@ -2,18 +2,32 @@
 
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
+default_permissions = "development"
 model = "gpt-5.6-sol"
 model_reasoning_effort = "high"
 model_verbosity = "medium"
 personality = "pragmatic"
-sandbox_mode = "workspace-write"
+# sandbox_mode = "workspace-write"
 web_search = "indexed"
 
-[sandbox_workspace_write]
-network_access = true
+# [sandbox_workspace_write]
+# network_access = true
+
+[permissions.development]
+description = "Workspace write access with read-only ~/.agents and network enabled"
+extends = ":workspace"
+
+[permissions.development.filesystem]
+"~/.agents" = "read"
+
+[permissions.development.network]
+enabled = true
 
 [features]
 default_mode_request_user_input = true
+# goals = true
+# js_repl = false
+# network_proxy = true
 
 [plugins."browser@openai-bundled"]
 enabled = true
