@@ -44,7 +44,7 @@
 ## Verification & Delivery
 
 - Scale checks (formatting, linting, typing, tests, runtime checks) to risk and repository conventions; define an upfront validation plan only for non-trivial or high-risk changes.
-- Add or update deterministic tests proportional to executable changes, covering expected behavior and real external-boundary or domain failures without coupling assertions to implementation details.
+- Add or update deterministic tests proportional to executable changes, covering expected behavior, key edge cases (zero/empty/time), and real external-boundary, domain, or recovery failures without coupling assertions to implementation details.
   Never add defensive internal branches, artificial abstractions, or unrelated tests solely for coverage; validate non-executable changes with document, config, or build checks, and never pass checks by weakening tests, disabling checks, or masking failures.
 - Check results against agreed requirements before finishing; report what was verified, any unmet criteria, and omitted checks that materially limit confidence without implying unverified success.
 
