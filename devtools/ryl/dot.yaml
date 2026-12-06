@@ -2,3 +2,9 @@ darwin:
   links:
     .ryl.toml: ~/.config/ryl/ryl.toml
   installs: brew install ryl
+
+windows:
+  installs:
+    cmd: uv tool install ryl
+    depends:
+      - /devtools/uv
