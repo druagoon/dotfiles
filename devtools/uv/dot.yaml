@@ -5,3 +5,7 @@ global:
 darwin:
   links:
     omz/plugins/dotf-uv: ~/.oh-my-zsh/custom/plugins/dotf-uv
+  installs: brew install uv
+
+windows:
+  installs: scoop install uv
