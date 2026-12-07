@@ -10,7 +10,6 @@ databases:
       - IPv4
     download-urls:
       - https://github.com/metowolf/qqwry.dat/releases/latest/download/qqwry.dat
-      - https://gh-release.zu1k.com/HMBSbige/qqwry/qqwry.dat
   - name: zxipv6wry
     name-alias:
       - zxipv6
