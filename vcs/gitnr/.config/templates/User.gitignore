@@ -1,0 +1,11 @@
+# rumdl cache
+.rumdl_cache/
+
+# ryl cache
+.ryl_cache/
+
+# Makefile
+GNUmakefile
+
+# Local
+.local/

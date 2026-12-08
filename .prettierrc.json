@@ -8,13 +8,6 @@
       "options": {
         "trailingComma": "none"
       }
-    },
-    {
-      "files": ["*.md", "*.mdx"],
-      "options": {
-        "printWidth": 120,
-        "proseWrap": "always"
-      }
     }
   ]
 }

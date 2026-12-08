@@ -1,2 +1,0 @@
-windows:
-  installs: winget install --id WeakAuras.WeakAurasCompanion

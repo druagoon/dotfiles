@@ -1,0 +1,6 @@
+global:
+  links:
+    .config/templates: ~/.config/gitnr/templates
+
+darwin:
+  installs: brew install gitnr

@@ -1,0 +1,7 @@
+darwin|linux:
+  links:
+    .local/bin/compound-interest.py: ~/.local/bin/compound-interest.py
+    .local/bin/delete_queue.py: ~/.local/bin/delete_queue.py
+    .local/bin/genclass.py: ~/.local/bin/genclass.py
+    .local/bin/genobjectid.py: ~/.local/bin/genobjectid.py
+    .local/bin/parseobjectid.py: ~/.local/bin/parseobjectid.py

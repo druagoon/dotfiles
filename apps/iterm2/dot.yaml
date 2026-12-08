@@ -1,0 +1,4 @@
+darwin:
+  # links:
+  #   Profiles.json: "~/Library/Application Support/iTerm2/DynamicProfiles/Profiles.json"
+  installs: brew install --cask iterm2
