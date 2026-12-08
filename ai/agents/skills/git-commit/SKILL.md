@@ -21,7 +21,7 @@ Make Git commits that follow the [Conventional Commits 1.0.0](https://www.conven
 ```
 
 - The scope, the body, and the footer are optional. Without a scope, write `<type>: <summary>`.
-- Write the summary in the imperative mood: "add", not "added" or "adds".
+- Write the summary in the repository's commit language (when writing in English, use the imperative mood: "add", not "added" or "adds").
 - Keep the first line at 72 characters or less. Do not put a period at the end.
 - In the body, tell what changed and why.
 - Write each footer as `Token: value` or `Token #value`, for example `Refs: #456` or `Closes #123`. Conventional Commits accepts the two forms, but Git reads only `Token: value` as a trailer. In a token, use `-` in place of a space.
@@ -61,10 +61,10 @@ BREAKING CHANGE: Clients must use the v2 endpoints.
 Find the commit rules before you write a message:
 
 - A commitlint configuration, for example `commitlint.config.js` or `.commitlintrc.json`.
-- `CONTRIBUTING.md`.
+- `AGENTS.md`, `GEMINI.md`, or `CONTRIBUTING.md` (including commit language rules).
 - The recent messages: `git log --oneline -10`.
 
-If a repository rule is different from this skill, use the repository rule.
+If a repository rule is different from this skill (including language for summary, body, and footer), use the repository rule.
 
 ### 2. Examine the changes
 
@@ -131,6 +131,7 @@ Get each part from the diff:
 - **Type**: The kind of change.
 - **Scope**: The module or the area that the change affects.
 - **Summary**: What changed, in one line.
+- **Language**: Follow the repository rules (`AGENTS.md` / `CONTRIBUTING.md`) and recent `git log` language for the summary, body, and footer while keeping `<type>` and `<scope>` aligned with the repository convention.
 
 ### 5. Commit
 
