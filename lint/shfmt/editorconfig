@@ -1,0 +1,8 @@
+[*]
+indent_style = space
+indent_size = 4
+binary_next_line = true
+case_indent = true
+
+[*.zsh-theme]
+language_dialect = zsh

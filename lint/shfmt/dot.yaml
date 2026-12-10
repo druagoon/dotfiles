@@ -1,0 +1,6 @@
+global:
+  links:
+    editorconfig: '{{ dirs.base.config }}/shfmt/editorconfig'
+
+darwin:
+  installs: brew install shfmt

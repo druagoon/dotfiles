@@ -24,7 +24,7 @@ fmt-yaml: ## Format yaml files
 
 .PHONY: fmt-shell
 fmt-shell: ## Format shell scripts
-	shfmt -ln=auto -i 4 -ci -bn -w .
+	shfmt -w .
 
 .PHONY: fmt-python
 fmt-python: ## Format Python files

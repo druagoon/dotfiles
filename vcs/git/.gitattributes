@@ -2,8 +2,11 @@
 #* text=auto
 # Disabled because of https://github.com/mathiasbynens/dotfiles/issues/149 :(
 
+# Force CRLF line endings for Windows batch files and command scripts
 *.bat text eol=crlf
 *.cmd text eol=crlf
-*.ps1 text eol=crlf
-*.psm1 text eol=crlf
-*.psd1 text eol=crlf
+
+# PowerShell files should always use LF line endings, even on Windows, to avoid issues with Git and other tools that expect LF endings in scripts.
+*.ps1 text eol=lf
+*.psm1 text eol=lf
+*.psd1 text eol=lf

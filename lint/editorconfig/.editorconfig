@@ -3,55 +3,72 @@ root = true
 [*]
 charset = utf-8
 end_of_line = lf
-indent_size = 4
 indent_style = space
+indent_size = 4
 insert_final_newline = true
-tab_width = 4
 trim_trailing_whitespace = true
 
-[{GNUmakefile,[Mm]akefile,*.mk}]
+# Tab-indented
+[{GNUmakefile,[Mm]akefile,*.mk,*.mak}]
 indent_style = tab
+indent_size = tab
+tab_width = 4
 
-[*.{bat,cmd}]
-charset = gbk
-end_of_line = crlf
-
-[*.{ps1,psd1,psm1}]
-end_of_line = crlf
-
-[*.{sh,zsh}]
-# shfmt
-binary_next_line = true
-function_next_line = false
-keep_padding = true
-space_redirects = false
-switch_case_indent = true
-
-[{*.go,go.mod,go.sum}]
+[{*.go,go.mod,go.work}]
 indent_style = tab
+indent_size = tab
+tab_width = 4
 
-[*.{rb,rake,gemspec,Rakefile,Guardfile,Capfile,Gemfile,config.ru}]
-indent_size = 2
-max_line_length = 80
+[{.gitconfig,.gitmodules}]
+indent_style = tab
+indent_size = tab
+tab_width = 4
 
-[*.{js,jsx,ts,tsx,css,scss,html,vue}]
+[{**/.git/config,.config/git/config}]
+indent_style = tab
+indent_size = tab
+tab_width = 4
+
+# 2-space languages & web
+[{*.rb,*.rake,*.gemspec,Rakefile,Guardfile,Capfile,Gemfile,Brewfile,config.ru}]
 indent_size = 2
 
+[*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,css,scss,less,html,htm,vue}]
+indent_size = 2
+
+# 2-space data & markup
 [*.{json,json5,jsonc}]
 indent_size = 2
 
-[*.{yml,yaml}]
+[{*.yml,*.yaml,.condarc,.autocorrectrc}]
 indent_size = 2
 
 [*.toml]
 indent_size = 2
 
-[*.md]
+[*.{xml,svg}]
+indent_size = 2
+
+[*.{md,mdx}]
 indent_size = 2
 trim_trailing_whitespace = false
 
-[.git*]
+# Whitespace-sensitive
+[*.tsv]
 indent_style = tab
+indent_size = tab
+tab_width = 4
+trim_trailing_whitespace = false
 
-[.condarc]
-indent_size = 2
+[*.{diff,patch}]
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = false
+
+# Windows batch files and command scripts
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# PowerShell 7+ scripts
+[*.{ps1,psd1,psm1}]
+end_of_line = lf
