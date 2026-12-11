@@ -1,0 +1,14 @@
+scope: global
+agent:
+  - antigravity
+  - claude-code
+  - codex
+  - gemini-cli
+
+skills:
+  - source: https://github.com/vercel-labs/skills
+    skills:
+      - find-skills
+  - source: https://github.com/github/awesome-copilot
+    skills:
+      - git-commit

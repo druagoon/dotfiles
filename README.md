@@ -35,7 +35,7 @@ My dotfiles for configuring the development environment, managed by [rotz](https
 
 All modules follow a domain-driven two-level layout (`<category>/<module>`), using lowercase kebab-case names:
 
-- `ai/`: AI coding agents and local LLM tools (`agents`, `claude`, `codex`, `gemini`, `ollama`)
+- `ai/`: AI coding agents and local LLM tools (`agents`, `claude`, `codex`, `gemini`, `kasetto`, `ollama`)
 - `apps/`: Desktop GUI applications and window/input utilities
 - `dev/`: General development tools, containers, databases, build helpers, and editors (`cobra`, `docker`, `makefiles`, `mysql`, `stow`, `vim`, `xcode`)
 - `languages/`: Programming languages, version managers, and language package tools (`go`, `java`, `python`, `rust`, `conda`, `nvm`, `pip`, `pyenv`, `pypi`, `uv`)

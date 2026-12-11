@@ -1,0 +1,18 @@
+global:
+  links:
+    kasetto.yaml: ~/.config/kasetto/kasetto.yaml
+    .pwsh/profile.d/kasetto.ps1: ~/.config/powershell/profile.d/kasetto.ps1
+
+darwin:
+  links:
+    omz/plugins/dotf-kasetto: ~/.oh-my-zsh/custom/plugins/dotf-kasetto
+  installs: brew install pivoshenko/tap/kasetto
+
+windows:
+  installs: |-
+    if (-not (scoop bucket list | Where-Object Name -eq 'kasetto')) {
+      scoop bucket add kasetto https://github.com/pivoshenko/scoop-bucket
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+    scoop install kasetto/kasetto
+    exit $LASTEXITCODE

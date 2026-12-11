@@ -1,12 +1,6 @@
 global:
   links:
     guides: ~/.agents/guides
-    skills/find-skills:
-      - ~/.agents/skills/find-skills
-      - ~/.claude/skills/find-skills
-    skills/git-commit:
-      - ~/.agents/skills/git-commit
-      - ~/.claude/skills/git-commit
     AGENTS.md:
       - ~/.agents/AGENTS.md
       - ~/.claude/CLAUDE.md
