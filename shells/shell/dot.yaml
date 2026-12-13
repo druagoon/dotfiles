@@ -1,4 +1,0 @@
-darwin:
-  links:
-    omz/plugins/dotf-shell: ~/.oh-my-zsh/custom/plugins/dotf-shell
-    omz/plugins/dotf-shellproxy: ~/.oh-my-zsh/custom/plugins/dotf-shellproxy

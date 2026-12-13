@@ -81,7 +81,7 @@ brew::cmd::exists() {
 export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890
 
 DOTFILES_DEFAULT_ROOT="${HOME}/.dotfiles"
-DOTFILES_DEFAULT_GIT_REMOTE="https://github.com/druagoon/dotfiles.git"
+DOTFILES_DEFAULT_GIT_REMOTE="https://github.com/druagoon/dotfiles"
 
 DOTFILES_ROOT="${DOTFILES_ROOT:-"${DOTFILES_DEFAULT_ROOT}"}"
 DOTFILES_GIT_REMOTE="${DOTFILES_GIT_REMOTE:-"${DOTFILES_DEFAULT_GIT_REMOTE}"}"

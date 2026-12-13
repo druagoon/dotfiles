@@ -1,8 +1,11 @@
 global:
   links:
-    .pwsh/profile.d/90-starship.ps1: ~/.config/powershell/profile.d/90-starship.ps1
+    starship.toml: ~/.config/starship.toml
+
+darwin:
+  installs: brew install starship
 
 windows:
   links:
-    starship.toml: ~/.config/starship.toml
+    .pwsh/profile.d/90-starship.ps1: ~/.config/powershell/profile.d/90-starship.ps1
   installs: scoop install starship

@@ -1,3 +1,0 @@
-darwin:
-  links:
-    omz/plugins/dotf-direnv: ~/.oh-my-zsh/custom/plugins/dotf-direnv

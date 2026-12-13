@@ -42,16 +42,16 @@ All modules follow a domain-driven two-level layout (`<category>/<module>`), usi
 - `lint/`: Linters, formatters, spell-checkers, and editor conventions (`autocorrect`, `cspell`, `editorconfig`, `mbake`, `rumdl`, `ryl`, `taplo`, `yamlfmt`)
 - `network/`: SSH, file transfer, proxies, and network diagnostics (`aria2`, `curl`, `nali`, `nmap`, `ssh`, `tssh`, `wget`)
 - `pkg/`: System-level package managers (`brew`, `scoop`, `sfsu`, `winget`)
-- `shells/`: Shell configs, prompts, and Oh My Zsh customizations (`bash`, `direnv`, `dotf`, `omz`, `posh-git`, `pwsh`, `shell`, `starship`, `zsh`)
-- `tools/`: Media utilities, personal CLI tools, and local scripts (`ffmpeg`, `gsudo`, `icli`, `os`, `yt-dlp`)
-- `vcs/`: Version control systems and repository helpers (`git`, `gitnr`, `github-cli`, `svn`)
+- `shells/`: Shell configs, prompts, and Oh My Zsh customizations (`bash`, `dotf`, `omz`, `pwsh`, `starship`, `zsh`)
+- `tools/`: Media utilities and local scripts (`ffmpeg`, `gsudo`, `os`, `yt-dlp`)
+- `vcs/`: Version control systems and repository helpers (`git`, `gitnr`, `github-cli`, `posh-git`, `svn`)
 
 ## Installation
 
 Clone the repository and run the installation script:
 
 ```shell
-curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/main/install.sh | bash
 ```
 
 ## Initialization
