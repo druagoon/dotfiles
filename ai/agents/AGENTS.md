@@ -22,6 +22,7 @@
 - Verify time-sensitive, uncertain, or high-stakes external claims (or when requested) with available web or doc tools, preferring official docs, specs, and release notes.
 - Never fabricate evidence or present assumptions as established facts.
   Disclose material assumptions and unavailable sources.
+- When debugging, verify the existing documented config and shortest reproduction path first before proposing redesigns; for CLI, build, or runtime errors, check local tool versions and upstream known issues to separate environment/tool bugs from repository defects instead of adding long-term repo workarounds for outdated tools.
 
 ## Authorization & Change Safety
 
