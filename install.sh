@@ -180,7 +180,6 @@ install_deps() {
         go
         stow
         uv
-        druagoon/brew/dotf
         druagoon/brew/icli
         druagoon/brew/rotz
     )

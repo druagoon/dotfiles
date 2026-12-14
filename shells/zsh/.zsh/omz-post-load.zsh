@@ -7,7 +7,7 @@ omz_post_add_user_env_paths() {
     local paths=(
         "${HOME}/.local/bin"
     )
-    add_env_paths "${paths[@]}"
+    zsh_add_path "${paths[@]}"
 }
 
 omz_post_load() {

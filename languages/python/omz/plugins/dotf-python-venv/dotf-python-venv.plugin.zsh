@@ -12,7 +12,7 @@ __dotf_python_venv_init() {
         uv venv --python "${venv_python_version}" "${venv_dir}"
     fi
 
-    # _dotf::env::path::prepend "${venv_bin_dir}"
+    # zsh_add_path "${venv_bin_dir}"
 }
 
 __dotf_python_venv_init

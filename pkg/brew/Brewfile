@@ -156,8 +156,6 @@ brew "yq"
 brew "yt-dlp"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Lightweight and flexible bash tool for managing dotfiles efficiently
-brew "druagoon/brew/dotf"
 # CLI for creating conventional-commits friendly commit messages
 brew "druagoon/brew/git-cm"
 # Personal command-line tool includes various commonly used utilities

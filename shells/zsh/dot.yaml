@@ -1,5 +1,9 @@
 darwin:
   links:
+    omz/plugins/dotf-omz: ~/.oh-my-zsh/custom/plugins/dotf-omz
+    omz/plugins/dotf-shell: ~/.oh-my-zsh/custom/plugins/dotf-shell
+    omz/plugins/dotf-shellproxy: ~/.oh-my-zsh/custom/plugins/dotf-shellproxy
+    omz/themes/dotf.zsh-theme: ~/.oh-my-zsh/custom/themes/dotf.zsh-theme
     .zsh: ~/.zsh
     .zprofile: ~/.zprofile
     .zshenv: ~/.zshenv

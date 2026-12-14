@@ -12,16 +12,6 @@ export LC_ALL=en_US.UTF-8
 # Preferred editor
 export EDITOR="vim"
 
-# Functions
-# Add paths to the PATH environment variable if they are not already included
-add_env_paths() {
-    for p in "$@"; do
-        if [[ ! ":${PATH}:" == *":${p}:"* ]]; then
-            export PATH="${p}:${PATH}"
-        fi
-    done
-}
-
 ### Oh My Zsh Configuration ###
 # Disable automatic updates
 zstyle ':omz:update' mode disabled
@@ -74,7 +64,6 @@ omz_pre_load_plugin_consts() {
 omz_pre_load_plugins() {
     # Required dotf plugins
     local required_plugins=(
-        dotf-core
         dotf-shell
         dotf-shellproxy
         dotf-go
@@ -115,7 +104,7 @@ omz_pre_add_sys_env_paths() {
         /usr/local/sbin
         /usr/local/bin
     )
-    add_env_paths "${paths[@]}"
+    zsh_add_path "${paths[@]}"
 }
 
 omz_pre_load() {

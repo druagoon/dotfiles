@@ -1,2 +1,0 @@
-[dotf-core.plugin.zsh]  # replace with the directory that you want shfmt to ignore
-ignore = true

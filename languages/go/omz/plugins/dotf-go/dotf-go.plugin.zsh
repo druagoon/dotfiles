@@ -9,7 +9,7 @@ if [[ -z "${GOPATH}" ]]; then
 fi
 
 __dotf_go_env_path() {
-    _dotf::env::path::prepend "${GOPATH}/bin"
+    zsh_add_path "${GOPATH}/bin"
 }
 
 __dotf_go_init() {

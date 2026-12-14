@@ -1,2 +1,8 @@
 windows:
   shell_command: 'pwsh -NoProfile -C {{ quote "" cmd }}'
+
+# variables:
+#   omz_custom_dir: ~/.oh-my-zsh/custom
+#   omz_custom_theme_dir: ~/.oh-my-zsh/custom/themes
+#   omz_custom_plugin_dir: ~/.oh-my-zsh/custom/plugins
+#   omz_custom_function_dir: ~/.oh-my-zsh/custom/functions

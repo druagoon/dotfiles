@@ -72,6 +72,7 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
+source "${HOME}/.zsh/functions/core.zsh"
 source "${HOME}/.zsh/omz-pre-load.zsh"
 source $ZSH/oh-my-zsh.sh
 source "${HOME}/.zsh/omz-post-load.zsh"
