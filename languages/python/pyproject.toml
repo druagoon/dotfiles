@@ -1,18 +1,12 @@
 [dependency-groups]
 dev = [
-  "black>=26.10.1",
   "isort[colors]>=9.0.2",
-  "mypy>=2.4.1",
-  "prek>=0.5.10",
+  "mypy>=2.5.0",
+  "prek>=0.6.1",
   "pytest>=9.2.0",
-  "ruff>=0.17.4",
-  "ty>=0.0.98",
+  "ruff>=0.17.7",
+  "ty>=1.5.0",
 ]
-
-[tool.black]
-line-length = 120
-target-version = ["py312"]
-#skip-string-normalization = true
 
 [tool.isort]
 profile = "black"
@@ -21,19 +15,14 @@ combine_as_imports = true
 line_length = 120
 
 [tool.ruff]
+target-version = "py314"
 line-length = 120
-target-version = "py312"
 
 [tool.ruff.format]
 docstring-code-format = true
 line-ending = "lf"
 
 [tool.ruff.lint]
-ignore = [
-  "E501",
-  "TC003",
-  "TC006",
-]
 select = [
   "ANN",
   "B",
@@ -53,6 +42,14 @@ select = [
   "UP",
   "W",
 ]
+ignore = [
+  "E501",
+  "TC006",
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-wrap-aliases = true
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
@@ -61,13 +58,9 @@ select = [
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
-[tool.ruff.lint.isort]
-combine-as-imports = true
-force-wrap-aliases = true
-
 [tool.mypy]
+python_version = "3.14"
 exclude_gitignore = true
-python_version = "3.12"
 strict = true
 strict_equality = true
 check_untyped_defs = true
@@ -83,10 +76,10 @@ warn_unused_configs = true
 warn_unused_ignores = true
 
 [tool.ty.environment]
-python-version = "3.12"
+python-version = "3.14"
 
 [tool.ty.rules]
 dynamic-function-decorator-return = "error"
 missing-type-argument = "error"
 possibly-unresolved-reference = "warn"
-unsound-return-statement = "error"
+unsound-return = "error"
