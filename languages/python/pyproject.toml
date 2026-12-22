@@ -8,6 +8,9 @@ dev = [
   "ty>=1.5.0",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.isort]
 profile = "black"
 force_grid_wrap = 2
@@ -39,6 +42,7 @@ select = [
   "RUF",
   "SIM",
   "TC",
+  "TID252",
   "UP",
   "W",
 ]
