@@ -8,5 +8,31 @@ dictionaryDefinitions:
 dictionaries:
   - local
   - mime-types
-  - rust
-  - shellscript
+languageSettings:
+  - languageId:
+      - asciidoc
+      # VS Code languageId for *.agent.md
+      - chatagent
+      # VS Code languageId for *.instructions.md
+      - instructions
+      - markdown
+      - mdx
+      - plaintext
+      # VS Code languageId for *.prompt.md
+      - prompt
+      - restructuredtext
+      # VS Code languageId for SKILL.md
+      - skill
+    dictionaries:
+      - css
+      - fullstack
+      - golang
+      - node
+      - npm
+      - python
+      - python-common
+      - rust
+      - rust-crates
+      - shellscript
+      - sql
+      - typescript
