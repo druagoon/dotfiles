@@ -10,6 +10,7 @@ gsed
 ipinfo
 isort
 lazyboy
+lazydot
 leetcode
 maxmind
 mihomo

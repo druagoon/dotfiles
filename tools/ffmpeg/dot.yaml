@@ -3,4 +3,4 @@ windows:
 
 darwin:
   links:
-    omz/plugins/dotf-ffmpeg: ~/.oh-my-zsh/custom/plugins/dotf-ffmpeg
+    omz/plugins/lazydot-ffmpeg: ~/.oh-my-zsh/custom/plugins/lazydot-ffmpeg

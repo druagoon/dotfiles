@@ -10,5 +10,5 @@ windows:
 
 darwin:
   links:
-    omz/plugins/dotf-git: ~/.oh-my-zsh/custom/plugins/dotf-git
-    omz/plugins/dotf-git-prompt: ~/.oh-my-zsh/custom/plugins/dotf-git-prompt
+    omz/plugins/lazydot-git: ~/.oh-my-zsh/custom/plugins/lazydot-git
+    omz/plugins/lazydot-git-prompt: ~/.oh-my-zsh/custom/plugins/lazydot-git-prompt

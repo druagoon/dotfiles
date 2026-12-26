@@ -1,0 +1,1 @@
+# lazydot-nvm plugin

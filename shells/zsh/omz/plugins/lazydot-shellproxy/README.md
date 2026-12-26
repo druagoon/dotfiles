@@ -1,0 +1,1 @@
+# lazydot-shellproxy plugin

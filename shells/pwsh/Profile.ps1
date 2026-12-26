@@ -22,10 +22,10 @@ function shellproxy {
             "NO_PROXY=$env:NO_PROXY"
         }
         'enable' {
-            $proxyHost = if ($env:DOTF_PROXY_HOST) { $env:DOTF_PROXY_HOST } else { '127.0.0.1' }
-            $proxyPort = if ($env:DOTF_PROXY_PORT) { $env:DOTF_PROXY_PORT } else { '7890' }
+            $proxyHost = if ($env:LAZYDOT_PROXY_HOST) { $env:LAZYDOT_PROXY_HOST } else { '127.0.0.1' }
+            $proxyPort = if ($env:LAZYDOT_PROXY_PORT) { $env:LAZYDOT_PROXY_PORT } else { '7890' }
             $proxyUrl = "http://${proxyHost}:${proxyPort}"
-            $noProxy = if ($env:DOTF_NO_PROXY) { $env:DOTF_NO_PROXY } else { '127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12' }
+            $noProxy = if ($env:LAZYDOT_NO_PROXY) { $env:LAZYDOT_NO_PROXY } else { '127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12' }
 
             $env:HTTP_PROXY = $proxyUrl
             $env:HTTPS_PROXY = $proxyUrl

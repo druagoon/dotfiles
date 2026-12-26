@@ -1,3 +1,3 @@
 darwin:
   links:
-    omz/plugins/dotf-ollama: ~/.oh-my-zsh/custom/plugins/dotf-ollama
+    omz/plugins/lazydot-ollama: ~/.oh-my-zsh/custom/plugins/lazydot-ollama

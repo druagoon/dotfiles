@@ -1,0 +1,1 @@
+# lazydot-shell plugin

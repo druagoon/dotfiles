@@ -5,4 +5,4 @@ global:
 
 darwin:
   links:
-    omz/plugins/dotf-curl: ~/.oh-my-zsh/custom/plugins/dotf-curl
+    omz/plugins/lazydot-curl: ~/.oh-my-zsh/custom/plugins/lazydot-curl

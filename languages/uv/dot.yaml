@@ -4,7 +4,7 @@ global:
 
 darwin:
   links:
-    omz/plugins/dotf-uv: ~/.oh-my-zsh/custom/plugins/dotf-uv
+    omz/plugins/lazydot-uv: ~/.oh-my-zsh/custom/plugins/lazydot-uv
   installs: brew install uv
 
 windows:

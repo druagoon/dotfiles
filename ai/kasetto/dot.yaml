@@ -5,7 +5,7 @@ global:
 
 darwin:
   links:
-    omz/plugins/dotf-kasetto: ~/.oh-my-zsh/custom/plugins/dotf-kasetto
+    omz/plugins/lazydot-kasetto: ~/.oh-my-zsh/custom/plugins/lazydot-kasetto
   installs: brew install pivoshenko/tap/kasetto
 
 windows:

@@ -1,3 +1,3 @@
 darwin:
   links:
-    omz/plugins/dotf-pyenv: ~/.oh-my-zsh/custom/plugins/dotf-pyenv
+    omz/plugins/lazydot-pyenv: ~/.oh-my-zsh/custom/plugins/lazydot-pyenv

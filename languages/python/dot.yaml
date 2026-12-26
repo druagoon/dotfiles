@@ -1,4 +1,4 @@
 darwin:
   links:
-    omz/plugins/dotf-python: ~/.oh-my-zsh/custom/plugins/dotf-python
-    omz/plugins/dotf-python-venv: ~/.oh-my-zsh/custom/plugins/dotf-python-venv
+    omz/plugins/lazydot-python: ~/.oh-my-zsh/custom/plugins/lazydot-python
+    omz/plugins/lazydot-python-venv: ~/.oh-my-zsh/custom/plugins/lazydot-python-venv

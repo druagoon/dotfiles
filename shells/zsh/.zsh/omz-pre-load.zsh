@@ -20,7 +20,7 @@ zstyle ':omz:update' mode disabled
 DISABLE_MAGIC_FUNCTIONS="true"
 
 # Name of the theme to load
-ZSH_THEME="dotf"
+ZSH_THEME="lazydot"
 
 # Zsh custom directory
 ZSH_CUSTOM="${ZSH}/custom"
@@ -49,69 +49,77 @@ plugins=(
     wd
 )
 
-omz_pre_is_plugin() {
-    local name="${1}"
-    [[ -f "${ZSH_CUSTOM_PLUGINS}/${name}/${name}.plugin.zsh" ]]
-}
+() {
+    {
+        omz_pre_is_plugin() {
+            local name="${1}"
+            [[ -f "${ZSH_CUSTOM_PLUGINS}/${name}/${name}.plugin.zsh" ]]
+        }
 
-omz_pre_load_plugin_consts() {
-    local name="${1}"
-    local file="${ZSH_CUSTOM_PLUGINS}/${name}/consts.zsh"
-    [[ -f "${file}" ]] && source "${file}"
-}
+        omz_pre_load_plugin_consts() {
+            local name="${1}"
+            local file="${ZSH_CUSTOM_PLUGINS}/${name}/consts.zsh"
+            [[ -f "${file}" ]] && source "${file}"
+        }
 
-# Load custom plugins if exists.
-omz_pre_load_plugins() {
-    # Required dotf plugins
-    local required_plugins=(
-        dotf-shell
-        dotf-shellproxy
-        dotf-go
-        dotf-rust
-        dotf-python-venv
-    )
-    for name in "${required_plugins[@]}"; do
-        if omz_pre_is_plugin "${name}"; then
-            plugins+=("${name}")
-        fi
-        omz_pre_load_plugin_consts "${name}"
-    done
-
-    # Collect other dotf plugins
-    local name ignore
-    for plg in "${ZSH_CUSTOM_PLUGINS}"/dotf-*(N); do
-        if [[ -d "${plg}" ]]; then
-            name="${plg##*/}"
-            ignore="${plg}/.dotfignore"
-            if [[ ! " ${required_plugins[*]} " == *" ${name} "* ]] && [[ ! -f "${ignore}" ]]; then
+        # Load custom plugins if exists.
+        omz_pre_load_plugins() {
+            # Required lazydot plugins
+            local required_plugins=(
+                lazydot-shell
+                lazydot-shellproxy
+                lazydot-go
+                lazydot-rust
+                lazydot-python-venv
+            )
+            local name plg
+            for name in "${required_plugins[@]}"; do
                 if omz_pre_is_plugin "${name}"; then
                     plugins+=("${name}")
                 fi
                 omz_pre_load_plugin_consts "${name}"
-            fi
-        fi
-    done
+            done
 
-    # Third-party plugins
-    plugins+=(
-        zsh-autosuggestions
-        zsh-syntax-highlighting
-    )
+            # Collect other lazydot plugins
+            for plg in "${ZSH_CUSTOM_PLUGINS}"/lazydot-*(N); do
+                if [[ -d "${plg}" ]]; then
+                    name="${plg##*/}"
+                    if [[ ! " ${required_plugins[*]} " == *" ${name} "* ]]; then
+                        if omz_pre_is_plugin "${name}"; then
+                            plugins+=("${name}")
+                        fi
+                        omz_pre_load_plugin_consts "${name}"
+                    fi
+                fi
+            done
+
+            # Third-party plugins
+            plugins+=(
+                zsh-autosuggestions
+                zsh-syntax-highlighting
+            )
+        }
+
+        omz_pre_add_sys_env_paths() {
+            local paths=(
+                /usr/local/sbin
+                /usr/local/bin
+            )
+            zsh_add_path "${paths[@]}"
+        }
+
+        omz_pre_load() {
+            omz_pre_add_sys_env_paths
+            omz_pre_load_plugins
+        }
+
+        omz_pre_load
+    } always {
+        unfunction \
+            omz_pre_is_plugin \
+            omz_pre_load_plugin_consts \
+            omz_pre_load_plugins \
+            omz_pre_add_sys_env_paths \
+            omz_pre_load 2>/dev/null
+    }
 }
-
-omz_pre_add_sys_env_paths() {
-    local paths=(
-        /usr/local/sbin
-        /usr/local/bin
-    )
-    zsh_add_path "${paths[@]}"
-}
-
-omz_pre_load() {
-    omz_pre_add_sys_env_paths
-    omz_pre_load_plugins
-}
-
-omz_pre_load
-
-# unfunction ${(k)functions[(I)omz_pre_*]}

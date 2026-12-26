@@ -20,7 +20,7 @@ rotz link ai/kasetto
 `rotz link` deploys the configuration to `~/.config/kasetto/kasetto.yaml`.
 If you use a custom `XDG_CONFIG_HOME`, pass the repository's `kasetto.yaml` path with `--config`.
 
-The `dotf-kasetto` plugin for Oh My Zsh on macOS and the PowerShell 7 `profile.d` script load completions for `kst` and `kasetto` on the first Tab press for each command.
+The `lazydot-kasetto` plugin for Oh My Zsh on macOS and the PowerShell 7 `profile.d` script load completions for `kst` and `kasetto` on the first Tab press for each command.
 
 ## Sync
 
