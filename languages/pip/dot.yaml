@@ -6,7 +6,7 @@ linux:
 
 darwin:
   links:
-    _pip: ~/.oh-my-zsh/custom/completions/_pip
+    omz/completions/_pip: ~/.oh-my-zsh/custom/completions/_pip
     .config/pip:
       - ~/.config/pip
       - ~/.pip

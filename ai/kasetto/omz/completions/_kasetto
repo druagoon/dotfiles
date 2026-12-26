@@ -1,0 +1,10 @@
+#compdef kst kasetto
+
+(( $+commands[kasetto] )) || return 1
+
+local script
+script=$(command kasetto completions zsh) || return 1
+[[ -n "${script}" ]] || return 1
+
+eval "${script}" || return 1
+_kasetto "$@"

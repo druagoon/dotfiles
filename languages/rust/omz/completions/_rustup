@@ -1,0 +1,10 @@
+#compdef rustup
+
+(( $+commands[rustup] )) || return 1
+
+local script
+script=$(command rustup completions zsh) || return 1
+[[ -n "${script}" ]] || return 1
+
+eval "${script}" || return 1
+_rustup "$@"

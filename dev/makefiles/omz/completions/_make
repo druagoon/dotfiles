@@ -1,0 +1,21 @@
+#compdef make
+
+local -a targets branches
+
+if (( CURRENT == 2 )); then
+    targets=(${(f)"$(command make -qp 2>/dev/null | awk -F: '/^[a-zA-Z0-9_-]+:([[:space:]]+[a-zA-Z0-9_-]+)*$/ && $1 !~ /[Mm]akefile/ { print $1 }' | sort -u)"})
+    if (( ${#targets} )); then
+        _wanted targets expl 'make target' compadd -a targets && return 0
+    fi
+elif (( CURRENT == 3 )); then
+    case "${words[2]}" in
+        pull | push | rebase | merge)
+            branches=(${(f)"$(command git branch --format='branch=%(refname:short)' 2>/dev/null)"})
+            if (( ${#branches} )); then
+                _wanted branches expl 'git branch' compadd -a branches && return 0
+            fi
+            ;;
+    esac
+fi
+
+_files
