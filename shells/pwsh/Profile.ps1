@@ -9,10 +9,39 @@ $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Set-Content:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Add-Content:Encoding'] = 'utf8'
 
-# Proxy defaults
-$env:HTTP_PROXY = "http://127.0.0.1:7890"
-$env:HTTPS_PROXY = "http://127.0.0.1:7890"
-$env:NO_PROXY = "localhost,127.0.0.1"
+function shellproxy {
+    param (
+        [ValidateSet('show', 'enable', 'disable')]
+        [string]$Action
+    )
+
+    switch ($Action) {
+        'show' {
+            "HTTP_PROXY=$env:HTTP_PROXY"
+            "HTTPS_PROXY=$env:HTTPS_PROXY"
+            "NO_PROXY=$env:NO_PROXY"
+        }
+        'enable' {
+            $proxyHost = if ($env:DOTF_PROXY_HOST) { $env:DOTF_PROXY_HOST } else { '127.0.0.1' }
+            $proxyPort = if ($env:DOTF_PROXY_PORT) { $env:DOTF_PROXY_PORT } else { '7890' }
+            $proxyUrl = "http://${proxyHost}:${proxyPort}"
+            $noProxy = if ($env:DOTF_NO_PROXY) { $env:DOTF_NO_PROXY } else { '127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12' }
+
+            $env:HTTP_PROXY = $proxyUrl
+            $env:HTTPS_PROXY = $proxyUrl
+            $env:NO_PROXY = $noProxy
+        }
+        'disable' {
+            Remove-Item Env:HTTP_PROXY, Env:HTTPS_PROXY, Env:NO_PROXY, Env:ALL_PROXY -ErrorAction SilentlyContinue
+        }
+        default {
+            'Usage: shellproxy [show|enable|disable]'
+        }
+    }
+}
+
+# Enable proxy before loading profile.d scripts
+shellproxy enable
 
 function mklink {
     param (

@@ -1,0 +1,10 @@
+#compdef shellproxy
+
+(( CURRENT == 2 )) || return 0
+
+local -a commands=(
+    'show:Show shell network proxy status'
+    'enable:Enable shell network proxy'
+    'disable:Disable shell network proxy'
+)
+_describe 'shell network proxy manager' commands
