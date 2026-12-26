@@ -1,18 +1,18 @@
 linux:
   links:
-    .config/pip:
+    config:
       - ~/.config/pip
       - ~/.pip
 
 darwin:
   links:
     omz/completions/_pip: ~/.oh-my-zsh/custom/completions/_pip
-    .config/pip:
+    config:
       - ~/.config/pip
       - ~/.pip
 
 windows:
   links:
-    .config/pip:
+    config:
       - ~/AppData/Roaming/pip
       - ~/.pip

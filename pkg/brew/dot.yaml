@@ -1,6 +1,6 @@
 darwin:
   links:
     omz/plugins/lazydot-brew: ~/.oh-my-zsh/custom/plugins/lazydot-brew
-    brew.env:
+    config/brew.env:
       - ~/.config/homebrew/brew.env
       - ~/.homebrew/brew.env

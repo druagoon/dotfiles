@@ -1,7 +1,7 @@
 global:
   links:
-    kasetto.yaml: ~/.config/kasetto/kasetto.yaml
-    .pwsh/profile.d/kasetto.ps1: ~/.config/powershell/profile.d/kasetto.ps1
+    config/kasetto.yaml: ~/.config/kasetto/kasetto.yaml
+    pwsh/profile.d/kasetto.ps1: ~/.config/powershell/profile.d/kasetto.ps1
 
 darwin:
   links:

@@ -1,4 +1,4 @@
 global:
   links:
-    cspell.config.yaml: ~/.config/cspell.config.yaml
-    dictionaries: ~/.config/cspell/dictionaries
+    config/cspell.config.yaml: ~/.config/cspell.config.yaml
+    config/dictionaries: ~/.config/cspell/dictionaries

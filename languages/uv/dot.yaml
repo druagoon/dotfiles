@@ -1,6 +1,6 @@
 global:
   links:
-    .config/uv.toml: ~/.config/uv/uv.toml
+    config/uv.toml: ~/.config/uv/uv.toml
 
 darwin:
   links:

@@ -1,6 +1,6 @@
 global:
   links:
-    .config/curl: ~/.config/curl
+    config: ~/.config/curl
     .curlrc: ~/.curlrc
 
 darwin:

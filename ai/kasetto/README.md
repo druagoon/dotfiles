@@ -18,13 +18,13 @@ rotz link ai/kasetto
 ```
 
 `rotz link` deploys the configuration to `~/.config/kasetto/kasetto.yaml`.
-If you use a custom `XDG_CONFIG_HOME`, pass the repository's `kasetto.yaml` path with `--config`.
+If you use a custom `XDG_CONFIG_HOME`, pass the repository's `config/kasetto.yaml` path with `--config`.
 
 The `_kasetto` completion for Oh My Zsh on macOS and the PowerShell 7 `profile.d` script load completions for `kst` and `kasetto` on the first Tab press.
 
 ## Sync
 
-Edit [kasetto.yaml](kasetto.yaml) using the [configuration reference](https://kasetto.dev/docs/configuration).
+Edit [config/kasetto.yaml](config/kasetto.yaml) using the [configuration reference](https://kasetto.dev/docs/configuration).
 Preview the global changes from any directory by passing the deployed configuration explicitly.
 
 ```shell

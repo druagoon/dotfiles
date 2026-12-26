@@ -46,6 +46,12 @@ All modules follow a domain-driven two-level layout (`<category>/<module>`), usi
 - `tools/`: Media utilities and local scripts (`ffmpeg`, `gsudo`, `os`, `yt-dlp`)
 - `vcs/`: Version control systems and repository helpers (`git`, `gitnr`, `github-cli`, `posh-git`, `svn`)
 
+Within each module, common integration and configuration files follow these conventions:
+
+- `config/`: Application configuration targeting `~/.config/` (or platform equivalents) without a redundant `<app>` directory; filename exceptions that would duplicate `config` (for example `apps/ghostty/config`, `network/nali/config.yaml`) and direct `$HOME` dotfiles remain at the module root.
+- `omz/`: Oh My Zsh plugins, themes, and completions targeting `~/.oh-my-zsh/custom/`.
+- `pwsh/`: PowerShell `profile.d` scripts targeting `~/.config/powershell/profile.d/`.
+
 ## Installation
 
 Clone the repository and run the installation script:

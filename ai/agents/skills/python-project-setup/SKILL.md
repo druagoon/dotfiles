@@ -17,7 +17,7 @@ Standardize Python project bootstrapping, legacy migration, and tool-config sync
 Read these files directly when applying or diffing configurations; never reproduce rule lists from memory or copy duplicate rule presets into this skill:
 
 - **Python tool configuration**: `~/.dotfiles/languages/python/pyproject.toml` (`[tool.pytest.ini_options]`, `[tool.isort]`, `[tool.ruff.*]`, `[tool.ty.*]`, `[tool.mypy]`).
-- **Optional repo-local lint/format configs**: `~/.dotfiles/lint/{rumdl,ryl,taplo,editorconfig}/`.
+- **Optional repo-local lint/format configs**: `~/.dotfiles/lint/{rumdl,ryl,taplo}/config/` and `~/.dotfiles/lint/editorconfig/`.
   Global defaults are already deployed under `~/.config/` via `rotz`, so copy a config into a repository only when repo-specific overrides or self-contained CI/contributor reproducibility is needed.
 
 ## Decisions to Confirm Upfront
