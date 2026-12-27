@@ -54,10 +54,24 @@ Within each module, common integration and configuration files follow these conv
 
 ## Installation
 
-Clone the repository and run the installation script:
+Run the bootstrap script on macOS to install Homebrew, clone this repository, install core dependencies (including `rotz`), configure Homebrew Zsh, Oh My Zsh, and Rust via `rustup`:
 
 ```shell
 curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/main/install.sh | bash
+```
+
+Supported environment variables:
+
+| Variable              | Default                                | Description                                                                                         |
+| --------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `DOTFILES_ROOT`       | `~/.dotfiles`                          | Local path where the repository is cloned.                                                          |
+| `DOTFILES_GIT_REMOTE` | `https://github.com/druagoon/dotfiles` | Git remote URL used when cloning the repository.                                                    |
+| `PROXY_ADDR`          | `127.0.0.1:7890`                       | `host:port` auto-probed when no standard proxy env var is set; set to `""` to disable auto-probing. |
+
+When running over a pipe, pass environment variables to `bash`:
+
+```shell
+curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/main/install.sh | PROXY_ADDR=127.0.0.1:7897 bash
 ```
 
 ## Initialization

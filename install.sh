@@ -1,230 +1,267 @@
 #!/usr/bin/env bash
 
-set -e
+set -Eeuo pipefail
 
-## Color functions
-##
-## Usage:
-## Use any of the functions below to color or format a portion of a string.
-##
-##   echo "before $(std::color::red this is red) after"
-##   echo "before $(std::color::green_bold this is green_bold) after"
-##
-## Color output will be disabled if `NO_COLOR` environment variable is set
-## in compliance with https://no-color.org/
-##
-std::color::display() {
-    local color="$1"
-    shift
-    if [[ -z ${NO_COLOR+x} ]]; then
-        printf "${color}%b\e[0m\n" "$*"
+use_color() {
+    [[ -z ${NO_COLOR:-} && -t ${1:-1} ]]
+}
+
+log_info() {
+    if use_color 1; then
+        printf '\033[34m==>\033[0m \033[1m%s\033[0m\n' "$*"
     else
-        printf "%b\n" "$*"
+        printf '==> %s\n' "$*"
     fi
 }
 
-std::color::red() { std::color::display "\e[31m" "$*"; }
-std::color::green() { std::color::display "\e[32m" "$*"; }
-std::color::yellow() { std::color::display "\e[33m" "$*"; }
-std::color::blue() { std::color::display "\e[34m" "$*"; }
-std::color::magenta() { std::color::display "\e[35m" "$*"; }
-std::color::cyan() { std::color::display "\e[36m" "$*"; }
-std::color::bold() { std::color::display "\e[1m" "$*"; }
-std::color::underlined() { std::color::display "\e[4m" "$*"; }
-std::color::red_bold() { std::color::display "\e[1;31m" "$*"; }
-std::color::green_bold() { std::color::display "\e[1;32m" "$*"; }
-std::color::yellow_bold() { std::color::display "\e[1;33m" "$*"; }
-std::color::blue_bold() { std::color::display "\e[1;34m" "$*"; }
-std::color::magenta_bold() { std::color::display "\e[1;35m" "$*"; }
-std::color::cyan_bold() { std::color::display "\e[1;36m" "$*"; }
-std::color::red_underlined() { std::color::display "\e[4;31m" "$*"; }
-std::color::green_underlined() { std::color::display "\e[4;32m" "$*"; }
-std::color::yellow_underlined() { std::color::display "\e[4;33m" "$*"; }
-std::color::blue_underlined() { std::color::display "\e[4;34m" "$*"; }
-std::color::magenta_underlined() { std::color::display "\e[4;35m" "$*"; }
-std::color::cyan_underlined() { std::color::display "\e[4;36m" "$*"; }
-
-std::cmd::exists() {
-    command -v "$1" >/dev/null 2>&1
-}
-
-std::os::is_macos() {
-    [[ "$(uname)" == "Darwin" ]]
-}
-
-std::os::is_arm64() {
-    local arch="$(uname -m)"
-    [[ "${arch}" == "arm64" || "${arch}" == "aarch64" ]]
-}
-
-if ! std::os::is_macos; then
-    abort "Only supported on macOS."
-fi
-
-if std::os::is_arm64; then
-    BREW_PREFIX="/opt/homebrew"
-else
-    BREW_PREFIX="/usr/local"
-fi
-BREW_BIN="${BREW_PREFIX}/bin"
-BREW_SBIN="${BREW_PREFIX}/sbin"
-BREW_EXEC="${BREW_BIN}/brew"
-
-brew::install() {
-    "${BREW_EXEC}" install "$1"
-}
-
-brew::cmd::exists() {
-    [[ -x "${BREW_BIN}/${1}" || -x "${BREW_SBIN}/${1}" ]]
-}
-
-export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890
-
-DOTFILES_DEFAULT_ROOT="${HOME}/.dotfiles"
-DOTFILES_DEFAULT_GIT_REMOTE="https://github.com/druagoon/dotfiles"
-
-DOTFILES_ROOT="${DOTFILES_ROOT:-"${DOTFILES_DEFAULT_ROOT}"}"
-DOTFILES_GIT_REMOTE="${DOTFILES_GIT_REMOTE:-"${DOTFILES_DEFAULT_GIT_REMOTE}"}"
-
-ohai() {
-    printf "\033[34m==>\033[0m \033[1m%s\033[0m\n" "$*"
-}
-
-write_log() {
-    if [[ $? -eq 0 ]]; then
-        local result="$(std::color::green_bold OK)"
+log_status() {
+    local name="$1"
+    local label="$2"
+    local color="$3"
+    if use_color 1; then
+        printf '%-22s [ %s%s\033[0m ]\n' "$name" "$color" "$label"
     else
-        local result="$(std::color::red_bold ERROR)"
+        printf '%-22s [ %s ]\n' "$name" "$label"
     fi
-    printf "%-20s [ %s ]\n" "$1" "${result}"
+}
+
+log_ok() {
+    log_status "$1" "OK" $'\033[1;32m'
+}
+
+log_skip() {
+    log_status "$1" "SKIP" $'\033[1;33m'
+}
+
+log_error() {
+    if use_color 2; then
+        printf '\033[1;31mERROR:\033[0m %s\n' "$*" >&2
+    else
+        printf 'ERROR: %s\n' "$*" >&2
+    fi
 }
 
 abort() {
-    printf "%s\n" "$@" >&2
+    log_error "$*"
     exit 1
 }
 
-install_os() {
-    mkdir -p "${HOME}"/.local/{bin,sbin}
-    write_log os
+on_error() {
+    local exit_code=$?
+    local line="$1"
+    trap - ERR
+    log_error "Installation failed at line $line (exit code $exit_code)."
+    exit "$exit_code"
+}
+
+trap 'on_error "$LINENO"' ERR
+
+DEFAULT_DOTFILES_ROOT="$HOME/.dotfiles"
+DEFAULT_DOTFILES_GIT_REMOTE="https://github.com/druagoon/dotfiles"
+DEFAULT_PROXY_ADDR="127.0.0.1:7890"
+DEFAULT_NO_PROXY="127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12"
+
+DOTFILES_ROOT="${DOTFILES_ROOT:-$DEFAULT_DOTFILES_ROOT}"
+DOTFILES_GIT_REMOTE="${DOTFILES_GIT_REMOTE:-$DEFAULT_DOTFILES_GIT_REMOTE}"
+
+BREW_PREFIX=""
+BREW_BIN=""
+BREW_EXEC=""
+
+is_macos() {
+    [[ "$(uname)" == "Darwin" ]]
+}
+
+is_arm64() {
+    local arch
+    arch="$(uname -m)"
+    [[ "$arch" == "arm64" || "$arch" == "aarch64" ]]
+}
+
+is_brew_installed() {
+    [[ -d "$BREW_PREFIX/opt/${1##*/}" ]]
+}
+
+init_env() {
+    is_macos || abort "Only supported on macOS."
+
+    if is_arm64; then
+        BREW_PREFIX="/opt/homebrew"
+    else
+        BREW_PREFIX="/usr/local"
+    fi
+    BREW_BIN="$BREW_PREFIX/bin"
+    BREW_EXEC="$BREW_BIN/brew"
+}
+
+setup_proxy() {
+    if [[ -n ${http_proxy:-} || -n ${https_proxy:-} || -n ${HTTP_PROXY:-} || -n ${HTTPS_PROXY:-} || -n ${all_proxy:-} || -n ${ALL_PROXY:-} ]]; then
+        return 0
+    fi
+
+    local addr="${PROXY_ADDR-$DEFAULT_PROXY_ADDR}"
+    if [[ -z "$addr" ]]; then
+        return 0
+    fi
+
+    if [[ "$addr" != *:* ]]; then
+        abort "Invalid PROXY_ADDR '$addr'. Expected host:port."
+    fi
+
+    local host="${addr%:*}"
+    local port="${addr##*:}"
+    if [[ -z "$host" || -z "$port" ]]; then
+        abort "Invalid PROXY_ADDR '$addr'. Expected host:port."
+    fi
+
+    if command -v nc >/dev/null 2>&1 && nc -z -w 1 "$host" "$port" >/dev/null 2>&1; then
+        local proxy_url="http://$addr"
+        local no_proxy_val="${no_proxy:-${NO_PROXY:-$DEFAULT_NO_PROXY}}"
+        export http_proxy="$proxy_url"
+        export https_proxy="$proxy_url"
+        export HTTP_PROXY="$proxy_url"
+        export HTTPS_PROXY="$proxy_url"
+        export no_proxy="$no_proxy_val"
+        export NO_PROXY="$no_proxy_val"
+        log_info "Using proxy: $proxy_url"
+    fi
+}
+
+setup_dirs() {
+    local local_bin="$HOME/.local/bin"
+    if [[ ! -d "$local_bin" ]]; then
+        mkdir -p "$local_bin"
+        log_ok local-bin
+    else
+        log_skip local-bin
+    fi
 }
 
 install_brew() {
-    if [[ ! -f "${BREW_EXEC}" ]]; then
+    if [[ ! -x "$BREW_EXEC" ]]; then
         bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-        eval "$("$BREW_EXEC" shellenv)"
+        log_ok brew
+    else
+        log_skip brew
     fi
-    write_log brew
+    eval "$("$BREW_EXEC" shellenv)"
 }
 
-install_zsh() {
-    if ! brew::cmd::exists zsh; then
-        brew::install zsh
-
-        local brew_zsh="${BREW_BIN}/zsh"
-        case $(
-            grep -Fx "${brew_zsh}" /etc/shells >/dev/null 2>&1
-            echo $?
-        ) in
-            0) ;;
-            1)
-                echo "add ${brew_zsh} to /etc/shells"
-                echo ${brew_zsh} | sudo tee -a /etc/shells
-                ;;
-            *)
-                echo "an error occurred, program exit."
-                exit 1
-                ;;
-        esac
-        echo "change shell to: ${brew_zsh}"
-        chsh -s ${brew_zsh}
+clone_dotfiles() {
+    if [[ ! -d "$DOTFILES_ROOT" ]]; then
+        log_info "Cloning dotfiles repository"
+        printf '%s ==> %s\n' "$DOTFILES_GIT_REMOTE" "$DOTFILES_ROOT"
+        git clone "$DOTFILES_GIT_REMOTE" "$DOTFILES_ROOT"
+        log_ok dotfiles
+    else
+        log_info "Found local dotfiles repository: $DOTFILES_ROOT"
+        log_skip dotfiles
     fi
-    write_log zsh
-}
-
-install_omz() {
-    local omz_root="${HOME}/.oh-my-zsh"
-    if [[ ! -d "${omz_root}" ]]; then
-        if std::cmd::exists curl; then
-            bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-        elif std::cmd::exists wget; then
-            bash -c "$(wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
-        else
-            echo "curl or wget not found, please install first."
-            exit 1
-        fi
-    fi
-    write_log omz
-}
-
-install_rust() {
-    local root="${HOME}/.cargo"
-    local config="${root}/config.toml"
-    local rustup="${root}/bin/rustup"
-    if [[ ! -f "${rustup}" ]]; then
-        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-        if [[ -f "${config}" ]]; then
-            mv "${config}" "${config}.bak"
-        fi
-    fi
-    write_log cargo
 }
 
 install_deps() {
     local -a deps=(
-        argc
         bash
         gawk
         git
-        gnu-sed:gsed
+        gnu-sed
         go
-        stow
         uv
+        zsh
         druagoon/brew/icli
         druagoon/brew/rotz
     )
+    local -a missing_deps=()
+    local pkg
 
-    local name bin
-    for item in "${deps[@]}"; do
-        name="${item%%:*}"
-        if [[ "${item}" == *":"* ]]; then
-            bin="${item##*:}"
-        elif [[ "${item}" == *"/"* ]]; then
-            bin="${item##*/}"
+    for pkg in "${deps[@]}"; do
+        if is_brew_installed "$pkg"; then
+            log_skip "$pkg"
         else
-            bin="${name}"
+            missing_deps+=("$pkg")
         fi
-        if ! brew::cmd::exists "${bin}"; then
-            brew::install "${name}"
-        fi
-        write_log "${name}"
     done
-}
 
-clone_repository() {
-    if [[ ! -d "${DOTFILES_ROOT}" ]]; then
-        ohai "Cloning dotfiles repository"
-        echo "${DOTFILES_GIT_REMOTE} ==> ${DOTFILES_ROOT}"
-        git clone "${DOTFILES_GIT_REMOTE}" "${DOTFILES_ROOT}"
-    else
-        ohai "Found the local dotfiles repository"
-        echo "${DOTFILES_ROOT}"
+    if [[ ${#missing_deps[@]} -gt 0 ]]; then
+        "$BREW_EXEC" install "${missing_deps[@]}"
+        for pkg in "${missing_deps[@]}"; do
+            log_ok "$pkg"
+        done
     fi
 }
 
-install() {
-    ohai "Installing required dependencies"
-    install_os
-    install_brew
-    install_zsh
-    install_omz
-    install_rust
-    install_deps
+setup_zsh() {
+    local brew_zsh="$BREW_BIN/zsh"
+    local changed=0
+    local current_user
+    local current_shell
+
+    [[ -x "$brew_zsh" ]] || abort "Homebrew zsh not found at $brew_zsh."
+
+    if ! grep -Fxq "$brew_zsh" /etc/shells; then
+        log_info "Adding $brew_zsh to /etc/shells"
+        printf '%s\n' "$brew_zsh" | sudo tee -a /etc/shells >/dev/null
+        changed=1
+    fi
+
+    current_user="$(id -un)"
+    current_shell="$(dscl . -read "/Users/$current_user" UserShell | awk '{print $2}')"
+    if [[ "$current_shell" != "$brew_zsh" ]]; then
+        log_info "Changing login shell to $brew_zsh"
+        chsh -s "$brew_zsh"
+        changed=1
+    fi
+
+    if [[ "$changed" -eq 1 ]]; then
+        log_ok zsh-shell
+    else
+        log_skip zsh-shell
+    fi
+}
+
+install_omz() {
+    local omz_root="$HOME/.oh-my-zsh"
+    if [[ ! -d "$omz_root" ]]; then
+        RUNZSH=no CHSH=no KEEP_ZSHRC=yes \
+            sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
+        log_ok oh-my-zsh
+    else
+        log_skip oh-my-zsh
+    fi
+}
+
+install_rust() {
+    local cargo_root="$HOME/.cargo"
+    local cargo_config="$cargo_root/config.toml"
+    local rustup_bin="$cargo_root/bin/rustup"
+    if [[ ! -x "$rustup_bin" ]]; then
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+        if [[ -f "$cargo_config" && ! -L "$cargo_config" ]]; then
+            mv "$cargo_config" "$cargo_config.bak"
+        fi
+        log_ok rustup
+    else
+        log_skip rustup
+    fi
 }
 
 main() {
-    clone_repository
-    install
+    init_env
+    setup_proxy
+
+    log_info "Bootstrapping dotfiles environment"
+    setup_dirs
+    install_brew
+    clone_dotfiles
+    install_deps
+    setup_zsh
+    install_omz
+    install_rust
+
+    log_info "Bootstrap complete"
+    printf 'Next steps:\n'
+    printf '  rotz link\n'
+    printf '  brew bundle --file="%s/pkg/brew/Brewfile"  # optional\n' "$DOTFILES_ROOT"
 }
 
 main
