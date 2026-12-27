@@ -10,5 +10,3 @@ global:
       - ~/.agents/skills/python-project-setup
       - ~/.claude/skills/python-project-setup
       - ~/.codex/skills/python-project-setup
-      - ~/.gemini/skills/python-project-setup
-      - ~/.gemini/antigravity/skills/python-project-setup

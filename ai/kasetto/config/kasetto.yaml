@@ -1,9 +1,7 @@
 scope: global
 agent:
-  - antigravity
   - claude-code
   - codex
-  - gemini-cli
 
 skills:
   - source: https://github.com/vercel-labs/skills
