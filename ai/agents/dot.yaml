@@ -3,10 +3,8 @@ global:
     guides: ~/.agents/guides
     AGENTS.md:
       - ~/.agents/AGENTS.md
-      - ~/.claude/CLAUDE.md
       - ~/.codex/AGENTS.md
       - ~/.gemini/GEMINI.md
     skills/python-project-setup:
       - ~/.agents/skills/python-project-setup
-      - ~/.claude/skills/python-project-setup
       - ~/.codex/skills/python-project-setup

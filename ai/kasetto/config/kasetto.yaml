@@ -1,6 +1,5 @@
 scope: global
 agent:
-  - claude-code
   - codex
 
 skills:

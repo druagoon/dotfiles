@@ -1,3 +1,0 @@
-global:
-  links:
-    settings.json: ~/.claude/settings.json

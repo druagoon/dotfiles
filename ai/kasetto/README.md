@@ -4,9 +4,6 @@
 It records resolved sources and installed assets in a scope-specific `kasetto.lock`, which it uses to update or remove assets it manages.
 
 The global configuration declares `find-skills` from `vercel-labs/skills` and `git-commit` from `github/awesome-copilot` for the agents listed in `kasetto.yaml`.
-The [agents module](../agents/README.md) also links local skills under those names to the Claude Code and shared agent skill directories.
-Choose one manager for those paths before applying a global sync.
-Kasetto can replace the existing symlinks with copies of the upstream skills.
 
 ## Setup
 
