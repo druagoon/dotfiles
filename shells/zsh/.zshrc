@@ -1,1 +1,1 @@
-source "${HOME}/.zsh/omz.zsh"
+source "$HOME/.zsh/omz.zsh"

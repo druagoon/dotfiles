@@ -38,12 +38,12 @@ while (($# > 1)); do
 done
 
 if ((${#extra_args[@]} > 0)); then
-    last_opt="${extra_args[${#extra_args[@]}-1]}"
+    last_opt="${extra_args[${#extra_args[@]} - 1]}"
     case "$last_opt" in
         --override-os | --override-arch | --override-variant | --format | -f | \
-        --authfile | --src-authfile | --dest-authfile | \
-        --src-creds | --dest-creds | --src-cert-dir | --dest-cert-dir | \
-        --additional-tag | --retry-times | --retry-delay)
+            --authfile | --src-authfile | --dest-authfile | \
+            --src-creds | --dest-creds | --src-cert-dir | --dest-cert-dir | \
+            --additional-tag | --retry-times | --retry-delay)
             printf 'Missing image reference after option: %s %s\n' "$last_opt" "$1" >&2
             usage
             exit 2
@@ -94,9 +94,9 @@ elif [[ "$first_component" != *.* && "$first_component" != *:* && "$first_compon
     repo="docker.io/$repo"
 fi
 
-dest_ref="${repo}:${tag}"
+dest_ref="$repo:$tag"
 if [[ -n "$digest" ]]; then
-    src_ref="${repo}@${digest}"
+    src_ref="$repo@$digest"
 else
     src_ref="$dest_ref"
 fi

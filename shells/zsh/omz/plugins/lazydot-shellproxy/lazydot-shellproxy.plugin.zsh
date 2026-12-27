@@ -42,7 +42,7 @@ shellproxy() {
 
     local host="${LAZYDOT_PROXY_HOST:-127.0.0.1}"
     local port="${LAZYDOT_PROXY_PORT:-7890}"
-    if (( $+commands[nc] )) && nc -z -w 1 "${host}" "${port}" >/dev/null 2>&1; then
+    if (($+commands[nc])) && nc -z -w 1 "$host" "$port" >/dev/null 2>&1; then
         shellproxy enable
     fi
 }

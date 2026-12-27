@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 # Enable dynamic make target completion via `make -nqp` instead of static Makefile parsing.
 # Useful when Makefiles generate targets dynamically (e.g., via $(eval ...)),
 # at the cost of evaluating $(shell ...) expressions during completion parsing.
@@ -7,7 +9,7 @@
     {
         omz_post_add_user_env_paths() {
             local paths=(
-                "${HOME}/.local/bin"
+                "$HOME/.local/bin"
             )
             zsh_add_path "${paths[@]}"
         }

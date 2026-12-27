@@ -11,7 +11,7 @@ _lazydot_make_completion() {
             | sort -u
     )"
     # shellcheck disable=SC2207
-    COMPREPLY=($(compgen -W "${targets}" -- "${cur}"))
+    COMPREPLY=($(compgen -W "$targets" -- "$cur"))
 }
 
 __init_makefile_completion() {

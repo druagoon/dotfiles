@@ -4,7 +4,7 @@
 
 local sysroot completion
 sysroot=$(command rustc --print sysroot 2>/dev/null) || return 1
-completion="${sysroot}/share/zsh/site-functions/_cargo"
-[[ -r "${completion}" ]] || return 1
+completion="$sysroot/share/zsh/site-functions/_cargo"
+[[ -r "$completion" ]] || return 1
 
-source "${completion}"
+source "$completion"

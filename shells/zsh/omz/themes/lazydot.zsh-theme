@@ -3,7 +3,7 @@ ZSH_THEME_GIT_PROMPT_CACHE="on"
 
 () {
     local nl=$'\n'
-    local r="%{${reset_color}%}"
+    local r="%{$reset_color%}"
     local ret_status="%(?:%{$fg_bold[green]%}➜ :%{$fg_bold[red]%}➜ )"
     local now="${r}%{$fg_bold[blue]%}%D{%Y/%m/%d %H:%M:%S}${r}"
     local user="${r}%{$fg_bold[magenta]%}%n${r}"
@@ -15,7 +15,7 @@ ZSH_THEME_GIT_PROMPT_CACHE="on"
         raw_ip="$(icli ip ps1 2>/dev/null)"
     fi
     local ip=""
-    if [[ -n "${raw_ip}" ]]; then
+    if [[ -n "$raw_ip" ]]; then
         ip=" ${r}%{$fg_bold[yellow]%}${raw_ip}${r}"
     fi
     local cwd="${r}%{$fg[cyan]%}%~${r}"

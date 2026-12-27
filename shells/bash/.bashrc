@@ -9,7 +9,7 @@ load_bashrc_d() {
         if [[ -d "$v" ]]; then
             while IFS= read -r -d '' file; do
                 # shellcheck source=/dev/null
-                . "${file}"
+                . "$file"
             done < <(find "$v" -type f -name "*.sh" -print0 | sort -z)
         elif [[ -r "$v" ]]; then
             # shellcheck source=/dev/null

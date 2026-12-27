@@ -73,7 +73,7 @@ help_variables_default() {
 
         default="$(trim_string "$default")"
         description="$(trim_string "$description")"
-        if [[ -z "${default}" ]]; then
+        if [[ -z "$default" ]]; then
             printf "    \033[93m%-20s\033[0m%s\n" "$variable" "$description"
         else
             printf "    \033[93m%-20s\033[0m%s \033[90m(default: %s)\033[0m\n" "$variable" "$description" "$default"

@@ -23,7 +23,7 @@ ansi_color_test() {
     local x i
     for x in {0..8}; do
         for i in {30..37}; do
-            echo -ne "\e[${x};${i}m\\\e[${x};${i}m\e[0;37m "
+            echo -ne "\e[$x;${i}m\\\e[$x;${i}m\e[0;37m "
         done
         echo
     done
@@ -35,7 +35,7 @@ ansi_bg_color_test() {
     for x in {0..8}; do
         for i in {30..37}; do
             for a in {40..47}; do
-                echo -ne "\e[${x};${i};${a}m\\\e[${x};${i};${a}m\e[0;37;40m "
+                echo -ne "\e[$x;$i;${a}m\\\e[$x;$i;${a}m\e[0;37;40m "
             done
             echo
         done
@@ -75,25 +75,25 @@ __get_ip() {
     elif __check_cmd ifconfig; then
         ip="$(__get_ip_by_ifconfig 2>/dev/null)"
     fi
-    printf '%s\n' "${ip}"
+    printf '%s\n' "$ip"
 }
 
 __get_ps1_ip() {
     local ip
     ip="$(__get_ip)"
-    if [[ -n "${ip}" ]]; then
-        printf " %s" "$(print_in_ps1_color "\e[33m" "${ip}")"
+    if [[ -n "$ip" ]]; then
+        printf " %s" "$(print_in_ps1_color "\e[33m" "$ip")"
     fi
 }
 
 __get_ps1_git_status() {
     local name
     name="$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
-    if [[ -n "${name}" ]]; then
+    if [[ -n "$name" ]]; then
         if [[ -z ${NO_COLOR:-} ]]; then
-            printf ' \001\e[32m\002(\001\e[0m\002\001\e[31m\002%s\001\e[0m\002\001\e[32m\002)\001\e[0m\002' "${name}"
+            printf ' \001\e[32m\002(\001\e[0m\002\001\e[31m\002%s\001\e[0m\002\001\e[32m\002)\001\e[0m\002' "$name"
         else
-            printf ' (%s)' "${name}"
+            printf ' (%s)' "$name"
         fi
     fi
 }
@@ -103,11 +103,11 @@ __get_ps1_os() {
     ret="$(uname -sm)"
     if __check_cmd lsb_release; then
         distrib="$(lsb_release -sir 2>/dev/null | xargs)"
-        if [[ -n "${distrib}" ]]; then
-            ret+=" ${distrib}"
+        if [[ -n "$distrib" ]]; then
+            ret+=" $distrib"
         fi
     fi
-    printf '(%s)\n' "${ret}"
+    printf '(%s)\n' "$ret"
 }
 
 __get_ps1() {
@@ -123,20 +123,20 @@ __get_ps1() {
     cwd="$(print_in_ps1_color "\e[34m" '\w')"
     # shellcheck disable=SC2016
     git_status='$(__get_ps1_git_status)'
-    printf '%s %s%s %s %s\n%s %s%s\n%s ' "${prefix}" "${now}" "${ip}" "${host}" "${os}" "${prefix}" "${cwd}" "${git_status}" "${prefix}"
+    printf '%s %s%s %s %s\n%s %s%s\n%s ' "$prefix" "$now" "$ip" "$host" "$os" "$prefix" "$cwd" "$git_status" "$prefix"
 }
 
 __init_shell_env_path() {
     local -a paths=(
         /usr/local/sbin
         /usr/local/bin
-        "${HOME}/bin"
-        "${HOME}/.local/bin"
+        "$HOME/bin"
+        "$HOME/.local/bin"
     )
     local p
     for p in "${paths[@]}"; do
-        if [[ -d "$p" && ":${PATH}:" != *":$p:"* ]]; then
-            export PATH="$p:${PATH}"
+        if [[ -d "$p" && ":$PATH:" != *":$p:"* ]]; then
+            export PATH="$p:$PATH"
         fi
     done
 }

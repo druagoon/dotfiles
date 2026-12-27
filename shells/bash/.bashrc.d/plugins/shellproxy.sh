@@ -38,9 +38,9 @@ shellproxy() {
 
 _lazydot_shellproxy() {
     local cur="${COMP_WORDS[COMP_CWORD]}"
-    if [[ ${COMP_CWORD} -eq 1 ]]; then
+    if [[ $COMP_CWORD -eq 1 ]]; then
         # shellcheck disable=SC2207
-        COMPREPLY=($(compgen -W "show enable disable" -- "${cur}"))
+        COMPREPLY=($(compgen -W "show enable disable" -- "$cur"))
     else
         COMPREPLY=()
     fi
