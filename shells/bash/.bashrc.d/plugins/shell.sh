@@ -11,6 +11,13 @@ alias la='ls -lAh'
 alias ldsh='source ~/.bashrc'
 alias ldps1='PS1="$(__get_ps1)"'
 
+ppath() {
+    local IFS=':' p
+    for p in $PATH; do
+        printf '%s\n' "${p/#"$HOME"/~}"
+    done
+}
+
 # https://en.wikipedia.org/wiki/ANSI_escape_code
 ansi_color_test() {
     local x i

@@ -22,11 +22,20 @@ function shellproxy {
         [string]$Action
     )
 
+    $isUnix = (Get-Variable -Name IsWindows -ErrorAction SilentlyContinue) -and (-not $IsWindows)
+
     switch ($Action) {
         'show' {
             "HTTP_PROXY=$env:HTTP_PROXY"
             "HTTPS_PROXY=$env:HTTPS_PROXY"
+            "ALL_PROXY=$env:ALL_PROXY"
             "NO_PROXY=$env:NO_PROXY"
+            if ($isUnix) {
+                "http_proxy=$env:http_proxy"
+                "https_proxy=$env:https_proxy"
+                "all_proxy=$env:all_proxy"
+                "no_proxy=$env:no_proxy"
+            }
         }
         'enable' {
             $proxyHost = if ($env:LAZYDOT_PROXY_HOST) { $env:LAZYDOT_PROXY_HOST } else { '127.0.0.1' }
@@ -37,9 +46,17 @@ function shellproxy {
             $env:HTTP_PROXY = $proxyUrl
             $env:HTTPS_PROXY = $proxyUrl
             $env:NO_PROXY = $noProxy
+            if ($isUnix) {
+                $env:http_proxy = $proxyUrl
+                $env:https_proxy = $proxyUrl
+                $env:no_proxy = $noProxy
+            }
         }
         'disable' {
             Remove-Item Env:HTTP_PROXY, Env:HTTPS_PROXY, Env:NO_PROXY, Env:ALL_PROXY -ErrorAction SilentlyContinue
+            if ($isUnix) {
+                Remove-Item Env:http_proxy, Env:https_proxy, Env:no_proxy, Env:all_proxy -ErrorAction SilentlyContinue
+            }
         }
         default {
             'Usage: shellproxy [show|enable|disable]'
@@ -47,8 +64,23 @@ function shellproxy {
     }
 }
 
-# Enable proxy before loading profile.d scripts
-shellproxy enable
+# Auto-enable proxy before loading profile.d scripts when no proxy is configured and the port is reachable
+if (-not ($env:HTTP_PROXY -or $env:HTTPS_PROXY -or $env:ALL_PROXY -or $env:http_proxy -or $env:https_proxy -or $env:all_proxy)) {
+    $proxyHost = if ($env:LAZYDOT_PROXY_HOST) { $env:LAZYDOT_PROXY_HOST } else { '127.0.0.1' }
+    $proxyPort = if ($env:LAZYDOT_PROXY_PORT) { [int]$env:LAZYDOT_PROXY_PORT } else { 7890 }
+    $tcp = [System.Net.Sockets.TcpClient]::new()
+    try {
+        if ($tcp.ConnectAsync($proxyHost, $proxyPort).Wait(100) -and $tcp.Connected) {
+            shellproxy enable
+        }
+    }
+    catch {
+        # Proxy port unreachable; leave proxy disabled
+    }
+    finally {
+        $tcp.Dispose()
+    }
+}
 
 function mklink {
     param (

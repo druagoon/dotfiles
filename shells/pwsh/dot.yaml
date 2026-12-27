@@ -3,9 +3,7 @@ windows:
     Profile.ps1:
       - ~/Documents/WindowsPowerShell/Profile.ps1
       - ~/Documents/PowerShell/Profile.ps1
-    powershell.config.json:
-      - ~/Documents/WindowsPowershell/powershell.config.json
-      - ~/Documents/Powershell/powershell.config.json
+    powershell.config.json: ~/Documents/PowerShell/powershell.config.json
   installs: winget install -e --id Microsoft.PowerShell
 
 # linux|darwin:

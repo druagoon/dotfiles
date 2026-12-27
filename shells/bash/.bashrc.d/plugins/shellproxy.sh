@@ -1,11 +1,15 @@
+# shellcheck shell=bash
+
 shellproxy() {
-    case "$1" in
+    case "${1:-}" in
         "show")
             printf 'http_proxy=%s\n' "${http_proxy:-}"
             printf 'https_proxy=%s\n' "${https_proxy:-}"
+            printf 'all_proxy=%s\n' "${all_proxy:-}"
             printf 'no_proxy=%s\n' "${no_proxy:-}"
             printf 'HTTP_PROXY=%s\n' "${HTTP_PROXY:-}"
             printf 'HTTPS_PROXY=%s\n' "${HTTPS_PROXY:-}"
+            printf 'ALL_PROXY=%s\n' "${ALL_PROXY:-}"
             printf 'NO_PROXY=%s\n' "${NO_PROXY:-}"
             ;;
         "enable")
@@ -25,13 +29,17 @@ shellproxy() {
             unset http_proxy https_proxy no_proxy all_proxy \
                 HTTP_PROXY HTTPS_PROXY NO_PROXY ALL_PROXY
             ;;
-        *) echo "Usage: shellproxy [show|enable|disable]" ;;
+        *)
+            printf 'Usage: shellproxy [show|enable|disable]\n' >&2
+            return 1
+            ;;
     esac
 }
 
 _lazydot_shellproxy() {
     local cur="${COMP_WORDS[COMP_CWORD]}"
     if [[ ${COMP_CWORD} -eq 1 ]]; then
+        # shellcheck disable=SC2207
         COMPREPLY=($(compgen -W "show enable disable" -- "${cur}"))
     else
         COMPREPLY=()
