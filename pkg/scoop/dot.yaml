@@ -3,5 +3,13 @@ windows:
     # config.json: ~/.config/scoop/config.json
     pwsh/profile.d/scoop.ps1: ~/.config/powershell/profile.d/scoop.ps1
   installs: |-
-    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-    Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+    if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+        Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+        Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+    }
+    if ((scoop bucket list | Select-Object -ExpandProperty Name) -notcontains 'extras') {
+        scoop bucket add extras
+    }
+    if (-not (Get-Module -ListAvailable scoop-completion)) {
+        scoop install extras/scoop-completion
+    }

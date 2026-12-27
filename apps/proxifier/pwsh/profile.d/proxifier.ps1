@@ -18,21 +18,23 @@ function Get-ProxifierRules {
     } |
     Sort-Object -Unique
 
-    # 1. Raw paths
+    # 1. Raw paths (display only)
     Write-Host "Files:"
     $files | ForEach-Object {
-        $_
+        Write-Host $_
     }
 
-    # 2. Sorted filenames
+    # 2. Sorted filenames (display only)
     Write-Host "`nSorted Result:"
-    $names
+    $names | ForEach-Object {
+        Write-Host $_
+    }
 
-    # 3. Semicolon + newline joined result
+    # 3. Semicolon + newline joined result (pipeline output)
     Write-Host "`nJoined Result:"
     $names |
     ForEach-Object {
-        if ($_ -match '[\s;`"$&|<>*?()]') {
+        if ($_ -match '[\s;"$&|<>*?()]') {
             '"' + $_.Replace('"', '\"') + '"'
         }
         else {

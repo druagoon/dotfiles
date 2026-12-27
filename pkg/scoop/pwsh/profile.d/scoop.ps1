@@ -8,8 +8,10 @@ Register-ArgumentCompleter -Native -CommandName @('scoop', 'scoop.ps1', 'scoop.c
     }
 
     $ownCommandLine = [string]$commandAst
-    $ownCommandLine = $ownCommandLine.Substring(0, [Math]::Min($ownCommandLine.Length, $cursorColumn))
-    $argList = (($ownCommandLine -replace '^\S+\s*') + ' ' * ($cursorColumn - $ownCommandLine.Length)).TrimStart()
+    $relCursor = [Math]::Max(0, $cursorColumn - ($commandAst.Extent.StartColumnNumber - 1))
+    $clamped = [Math]::Min($ownCommandLine.Length, $relCursor)
+    $prefix = $ownCommandLine.Substring(0, $clamped)
+    $argList = (($prefix -replace '^\S+\s*') + ' ' * ($relCursor - $clamped)).TrimStart()
 
     & $mod { param($a) ScoopTabExpansion $a } $argList
 }
