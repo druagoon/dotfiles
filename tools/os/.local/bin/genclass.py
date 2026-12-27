@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 """Convert Class Name to Pascal"""
 
@@ -8,14 +8,21 @@ import click
 import pyperclip
 
 
+def to_pascal_case(name: str) -> str:
+    parts = [part for part in re.split(r"[^A-Za-z0-9]+", name) if part]
+    normalized = [part.capitalize() if part.isupper() else part[0].upper() + part[1:] for part in parts]
+    return "".join(normalized)
+
+
 @click.command(help="Convert Class Name to Pascal")
-@click.option("-n", "--name", help="source name")
+@click.option("-n", "--name", required=True, help="source name")
 def main(name: str) -> None:
-    segment = re.split("[^A-Za-z0-9]+", name)
-    parts = filter(None, [v.strip().title() for v in segment])
-    rv = "".join(parts)
-    pyperclip.copy(rv)
+    rv = to_pascal_case(name)
     print(f"{name} -> {rv}")
+    try:
+        pyperclip.copy(rv)
+    except pyperclip.PyperclipException as err:
+        click.echo(f"Warning: failed to copy to clipboard: {err}", err=True)
 
 
 if __name__ == "__main__":

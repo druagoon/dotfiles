@@ -2,36 +2,37 @@
 
 """Parse mongodb object id"""
 
-import collections
 import datetime
+import re
 
 import click
 from tabulate import tabulate
 
 FORMAT = "%Y-%m-%d %H:%M:%S"
+OBJECT_ID_PATTERN = re.compile(r"^[0-9a-fA-F]{24}$")
 
 
 def parse_object_id(object_id: str) -> list[str]:
-    value: collections.OrderedDict[str, str] = collections.OrderedDict()
+    if not OBJECT_ID_PATTERN.fullmatch(object_id):
+        raise click.BadParameter(f"Invalid ObjectId '{object_id}': expected 24 hex characters.")
+
+    value: dict[str, str] = {}
     parts = [("ts", 8), ("machine", 6), ("pid", 4), ("inc", 6)]
     i = 0
     for k, v in parts:
         value[k] = object_id[i : i + v]
-        i = v
+        i += v
     dt = datetime.datetime.fromtimestamp(int(value["ts"], 16))
     value["time_format"] = dt.strftime(FORMAT)
-    data = [object_id, *value.values()]
-    return data
+    return [object_id, *value.values()]
 
 
 @click.command(help="Parse mongodb object id")
-@click.option("-i", "--id", multiple=True, help="object id")
-def main(id: list[str]) -> None:
+@click.option("-i", "--id", "object_ids", multiple=True, required=True, help="object id")
+def main(object_ids: tuple[str, ...]) -> None:
     headers = ["Oid", "Timestamp", "Machine", "Pid", "Inc", "Timeformat"]
-    rows = []
-    for v in id:
-        rows.append(parse_object_id(v))
-    output = tabulate(rows, headers=headers, tablefmt="grid", floatfmt=".2f", numalign="left", stralign="left")
+    rows = [parse_object_id(v) for v in object_ids]
+    output = tabulate(rows, headers=headers, tablefmt="grid", disable_numparse=True, numalign="left", stralign="left")
     print(output)
 
 
