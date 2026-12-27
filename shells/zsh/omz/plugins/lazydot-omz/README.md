@@ -1,1 +1,0 @@
-# lazydot-omz plugin

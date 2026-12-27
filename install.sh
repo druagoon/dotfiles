@@ -228,6 +228,69 @@ install_omz() {
     else
         log_skip oh-my-zsh
     fi
+
+    local custom_plugins="$omz_root/custom/plugins"
+    local -a third_party_plugins=(
+        "https://github.com/zsh-users/zsh-autosuggestions"
+        "https://github.com/zsh-users/zsh-syntax-highlighting"
+    )
+    local url name plugin_dir
+    mkdir -p "$custom_plugins"
+    for url in "${third_party_plugins[@]}"; do
+        name="${url##*/}"
+        plugin_dir="$custom_plugins/$name"
+        if [[ ! -d "$plugin_dir" ]]; then
+            git clone "$url" "$plugin_dir"
+            log_ok "$name"
+        else
+            log_skip "$name"
+        fi
+    done
+}
+
+install_go_tool() {
+    local name="$1"
+    local repo="$2"
+    local cmd_alias="$3"
+    local go_bin="${GOBIN:-${GOPATH:-$HOME/.go}/bin}"
+    local cmd="$go_bin/$name"
+
+    if [[ ! -x "$cmd" ]]; then
+        GOPATH="${GOPATH:-$HOME/.go}" GOBIN="$go_bin" go install "$repo"
+        log_ok "$name"
+    else
+        log_skip "$name"
+    fi
+
+    if [[ -n "$cmd_alias" ]]; then
+        local target="$go_bin/$cmd_alias"
+        if [[ ! -e "$target" && ! -L "$target" ]]; then
+            ln -s "./$name" "$target"
+        fi
+    fi
+}
+
+install_go_tools() {
+    if ! command -v go >/dev/null 2>&1; then
+        log_skip go-tools
+        return 0
+    fi
+    install_go_tool git-checkout-branch github.com/royeo/git-checkout-branch@latest git-cb
+    install_go_tool commitizen-go github.com/lintingzhen/commitizen-go@latest git-cz
+}
+
+setup_python() {
+    if [[ ! -f "$DOTFILES_ROOT/pyproject.toml" ]] || ! command -v uv >/dev/null 2>&1; then
+        log_skip dotfiles-venv
+        return 0
+    fi
+
+    if [[ ! -d "$DOTFILES_ROOT/.venv" ]]; then
+        uv sync --project "$DOTFILES_ROOT"
+        log_ok dotfiles-venv
+    else
+        log_skip dotfiles-venv
+    fi
 }
 
 install_rust() {
@@ -257,6 +320,8 @@ main() {
     setup_zsh
     install_omz
     install_rust
+    install_go_tools
+    setup_python
 
     log_info "Bootstrap complete"
     printf 'Next steps:\n'

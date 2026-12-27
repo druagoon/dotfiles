@@ -10,9 +10,16 @@ ZSH_THEME_GIT_PROMPT_CACHE="on"
     local at="${r}@${r}"
     local hostname="${r}%{$fg_bold[red]%}%M${r}"
     local host="${user}${at}${hostname}"
-    local ip="${r}%{$fg_bold[yellow]%}$(icli ip ps1 2>/dev/null)${r}"
+    local raw_ip=""
+    if (( $+commands[icli] )); then
+        raw_ip="$(icli ip ps1 2>/dev/null)"
+    fi
+    local ip=""
+    if [[ -n "${raw_ip}" ]]; then
+        ip=" ${r}%{$fg_bold[yellow]%}${raw_ip}${r}"
+    fi
     local cwd="${r}%{$fg[cyan]%}%~${r}"
-    local git_status="${r}\$(git_super_status)${r}"
-    PROMPT="${ret_status}${now} ${ip} ${host}${nl}${ret_status}${cwd}${git_status}${nl}${ret_status}"
+    local git_status="${r}\$( (( \$+functions[git_super_status] )) && git_super_status)${r}"
+    PROMPT="${ret_status}${now}${ip} ${host}${nl}${ret_status}${cwd}${git_status}${nl}${ret_status}"
     RPROMPT=""
 }

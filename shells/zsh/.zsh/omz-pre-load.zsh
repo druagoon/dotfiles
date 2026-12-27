@@ -25,10 +25,8 @@ ZSH_THEME="lazydot"
 # Zsh custom directory
 ZSH_CUSTOM="${ZSH}/custom"
 
-# Zsh custom components directory
+# Zsh custom plugins directory
 ZSH_CUSTOM_PLUGINS="${ZSH_CUSTOM}/plugins"
-ZSH_CUSTOM_FUNCTIONS="${ZSH_CUSTOM}/functions"
-ZSH_CUSTOM_COMPLETIONS="${ZSH_CUSTOM}/completions"
 
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
@@ -70,7 +68,6 @@ plugins=(
                 lazydot-shellproxy
                 lazydot-go
                 lazydot-rust
-                lazydot-python-venv
             )
             local name plg
             for name in "${required_plugins[@]}"; do
@@ -94,10 +91,15 @@ plugins=(
             done
 
             # Third-party plugins
-            plugins+=(
+            local third_party_plugins=(
                 zsh-autosuggestions
                 zsh-syntax-highlighting
             )
+            for name in "${third_party_plugins[@]}"; do
+                if omz_pre_is_plugin "${name}"; then
+                    plugins+=("${name}")
+                fi
+            done
         }
 
         omz_pre_add_sys_env_paths() {
