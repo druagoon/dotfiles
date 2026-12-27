@@ -1,11 +1,14 @@
-global:
+linux:
   links:
     config/uv.toml: ~/.config/uv/uv.toml
 
 darwin:
   links:
+    config/uv.toml: ~/.config/uv/uv.toml
     omz/plugins/lazydot-uv: ~/.oh-my-zsh/custom/plugins/lazydot-uv
   installs: brew install uv
 
 windows:
+  links:
+    config/uv.toml: ~/AppData/Roaming/uv/uv.toml
   installs: scoop install uv

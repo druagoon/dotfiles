@@ -8,4 +8,4 @@ if [[ -z "${GOPATH}" ]]; then
     export GOPATH="${HOME}/.go"
 fi
 
-zsh_add_path "${GOPATH}/bin"
+zsh_add_path -f "${GOPATH}/bin"
