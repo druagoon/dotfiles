@@ -1,4 +1,1 @@
-() {
-    local cargo_env="${HOME}/.cargo/env"
-    [[ -f "${cargo_env}" ]] && . "${cargo_env}"
-}
+zsh_add_path "${CARGO_HOME:-$HOME/.cargo}/bin"

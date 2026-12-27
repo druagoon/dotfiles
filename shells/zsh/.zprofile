@@ -7,17 +7,15 @@
         elif [[ -x /usr/local/bin/brew ]]; then
             brew_bin=/usr/local/bin/brew
         fi
-        [[ -n "${brew_bin}" ]] && eval "$("${brew_bin}" shellenv)"
+        [[ -n "$brew_bin" ]] && eval "$("$brew_bin" shellenv)"
     fi
 
-    typeset -gxU path PATH
-    local -a user_paths=(
-        "${HOME}/.local/bin"
-        "${CARGO_HOME:-${HOME}/.cargo}/bin"
-        "${GOPATH:-${HOME}/.go}/bin"
-    )
-    local p
-    for p in "${user_paths[@]}"; do
-        [[ -d "${p}" ]] && path=("${p}" "${path[@]}")
-    done
+    typeset -gU fpath
+    fpath=("$HOME/.zsh/functions" "${fpath[@]}")
+    autoload -Uz zsh_add_path
+
+    zsh_add_path -f \
+        "$HOME/.local/bin" \
+        "${CARGO_HOME:-$HOME/.cargo}/bin" \
+        "${GOPATH:-$HOME/.go}/bin"
 }
