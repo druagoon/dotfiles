@@ -1,3 +1,0 @@
-darwin:
-  links:
-    omz/completions/_make: ~/.oh-my-zsh/custom/completions/_make

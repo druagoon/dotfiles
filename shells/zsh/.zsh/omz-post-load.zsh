@@ -1,3 +1,8 @@
+# Enable dynamic make target completion via `make -nqp` instead of static Makefile parsing.
+# Useful when Makefiles generate targets dynamically (e.g., via $(eval ...)),
+# at the cost of evaluating $(shell ...) expressions during completion parsing.
+# zstyle ':completion:*:make:*:targets' call-command true
+
 () {
     {
         omz_post_load_bashcompinit() {
