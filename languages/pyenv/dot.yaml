@@ -1,3 +1,0 @@
-darwin:
-  links:
-    omz/plugins/lazydot-pyenv: ~/.oh-my-zsh/custom/plugins/lazydot-pyenv
