@@ -9,3 +9,8 @@ skills:
   - source: https://github.com/github/awesome-copilot
     skills:
       - git-commit
+  - source: https://github.com/druagoon/dotfiles
+    sub-dir: ai/agents/skills
+    skills:
+      - python-project-setup
+      - rust-project-setup
