@@ -1,6 +1,21 @@
+# shellcheck shell=bash
+
+_lazydot_make_completion() {
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+    local targets
+    targets="$(
+        make -qp 2>/dev/null \
+            | sed -n -E 's/^([^.#[:space:]][^:=]*)(:|:[[:space:]]+.*)$/\1/p' \
+            | grep -v '/' \
+            | grep -v '^%' \
+            | sort -u
+    )"
+    # shellcheck disable=SC2207
+    COMPREPLY=($(compgen -W "${targets}" -- "${cur}"))
+}
+
 __init_makefile_completion() {
-    # complete -W "\`grep -oE '^[a-zA-Z0-9_.-]+:([^=]|$)' ?akefile | grep -v ".PHONY" | sed 's/[^a-zA-Z0-9_.-]*$//' | sort -u\`" make
-    complete -W "\`make -qp | sed -n -E 's/^([^.#\s][^:=]*)(:$|:\s+.*$)/\1/p' | grep -v "/" | grep -v "^%" | sort -u\`" make
+    complete -F _lazydot_make_completion make
 }
 
 __init_makefile() {

@@ -12,6 +12,6 @@ alias ppath='echo "$PATH" | sed -e "s/:/\\n/g" | sed -e "s#^${HOME}#~#"'
 alias pfpath='print -l $fpath | sed "s#^${HOME}#~#g"'
 
 # Set tabstop to 4 spaces
-if command -v tabs >/dev/null 2>&1; then
+if [[ -t 1 && "${TERM:-dumb}" != "dumb" ]] && command -v tabs >/dev/null 2>&1; then
     tabs -4
 fi

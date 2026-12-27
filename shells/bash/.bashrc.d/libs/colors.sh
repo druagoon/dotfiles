@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 ## Color functions
 ##
 ## Usage:
@@ -7,15 +8,25 @@
 ##   echo "before $(green_bold this is green_bold) after"
 ##
 ## Color output will be disabled if `NO_COLOR` environment variable is set
-## in compliance with https://no-color.org/
+## and non-empty, in compliance with https://no-color.org/
 ##
 print_in_color() {
     local color="$1"
     shift
-    if [[ -z ${NO_COLOR+x} ]]; then
-        printf "$color%b\e[0m\n" "$*"
+    if [[ -z ${NO_COLOR:-} ]]; then
+        printf "%b%b\e[0m\n" "$color" "$*"
     else
         printf "%b\n" "$*"
+    fi
+}
+
+print_in_ps1_color() {
+    local color="$1"
+    shift
+    if [[ -z ${NO_COLOR:-} ]]; then
+        printf '\\[%b\\]%s\\[\e[0m\\]' "$color" "$*"
+    else
+        printf '%s' "$*"
     fi
 }
 
