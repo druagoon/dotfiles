@@ -1,3 +1,6 @@
-export GO111MODULE=on
-export GOPROXY=https://goproxy.cn,direct
-export GOPATH="${HOME}/.go"
+() {
+    : "${GO111MODULE:=on}"
+    : "${GOPROXY:=https://goproxy.cn,direct}"
+    : "${GOPATH:=${HOME}/.go}"
+    export GO111MODULE GOPROXY GOPATH
+}

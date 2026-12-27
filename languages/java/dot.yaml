@@ -1,3 +1,0 @@
-darwin:
-  links:
-    omz/plugins/lazydot-java: ~/.oh-my-zsh/custom/plugins/lazydot-java
