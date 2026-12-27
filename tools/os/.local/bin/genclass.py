@@ -1,6 +1,13 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "click>=8.5.1",
+#   "pyperclip>=1.11.0",
+# ]
+# ///
 
-"""Convert Class Name to Pascal"""
+"""Convert a class name to PascalCase and copy it to the clipboard."""
 
 import re
 
@@ -9,6 +16,7 @@ import pyperclip
 
 
 def to_pascal_case(name: str) -> str:
+    """Convert delimited or camel-cased identifiers to PascalCase."""
     parts = [part for part in re.split(r"[^A-Za-z0-9]+", name) if part]
     normalized = [part.capitalize() if part.isupper() else part[0].upper() + part[1:] for part in parts]
     return "".join(normalized)
@@ -17,6 +25,7 @@ def to_pascal_case(name: str) -> str:
 @click.command(help="Convert Class Name to Pascal")
 @click.option("-n", "--name", required=True, help="source name")
 def main(name: str) -> None:
+    """Convert the given name, print the result, and copy it to the clipboard."""
     rv = to_pascal_case(name)
     print(f"{name} -> {rv}")
     try:

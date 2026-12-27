@@ -1,4 +1,3 @@
 darwin:
   links:
     omz/plugins/lazydot-python: ~/.oh-my-zsh/custom/plugins/lazydot-python
-    omz/plugins/lazydot-python-venv: ~/.oh-my-zsh/custom/plugins/lazydot-python-venv

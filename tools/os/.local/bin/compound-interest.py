@@ -1,6 +1,13 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "click>=8.5.1",
+#   "tabulate>=0.10.0",
+# ]
+# ///
 
-"""复利计算
+"""复利计算.
 
 Usage: compound-interest.py -p 1000000 -i 5 -c 12 -n 30
 """
@@ -12,10 +19,12 @@ headers = ["年数", "现值", "年利率", "计息期数", "终值", "收益", 
 
 
 def percent(value: float, fmt: str = ".2f") -> str:
+    """Format a percentage value with a trailing percent sign."""
     return f"{float(value):{fmt}}%"
 
 
 def calc_compound_interest(present: float, interest: float, periods: int = 1, n: int = 1) -> str:
+    """Compute a year-by-year compound interest schedule as a formatted table."""
     if present <= 0:
         raise click.BadParameter("present must be greater than 0.")
     if periods < 1:
@@ -51,6 +60,7 @@ def calc_compound_interest(present: float, interest: float, periods: int = 1, n:
 @click.option("-c", "--periods", type=int, default=1, help="计息期数")
 @click.option("-n", type=int, default=1, help="年数")
 def main(present: float, interest: float, periods: int, n: int) -> None:
+    """Print the compound interest schedule."""
     output = calc_compound_interest(present, interest, periods, n)
     print(output)
 

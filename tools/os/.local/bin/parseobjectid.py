@@ -1,6 +1,13 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "click>=8.5.1",
+#   "tabulate>=0.10.0",
+# ]
+# ///
 
-"""Parse mongodb object id"""
+"""Parse MongoDB ObjectId values into structured fields."""
 
 import datetime
 import re
@@ -13,6 +20,7 @@ OBJECT_ID_PATTERN = re.compile(r"^[0-9a-fA-F]{24}$")
 
 
 def parse_object_id(object_id: str) -> list[str]:
+    """Parse a 24-character hex ObjectId into timestamp, machine, pid, inc, and formatted time."""
     if not OBJECT_ID_PATTERN.fullmatch(object_id):
         raise click.BadParameter(f"Invalid ObjectId '{object_id}': expected 24 hex characters.")
 
@@ -30,6 +38,7 @@ def parse_object_id(object_id: str) -> list[str]:
 @click.command(help="Parse mongodb object id")
 @click.option("-i", "--id", "object_ids", multiple=True, required=True, help="object id")
 def main(object_ids: tuple[str, ...]) -> None:
+    """Print parsed ObjectId fields as an ASCII table."""
     headers = ["Oid", "Timestamp", "Machine", "Pid", "Inc", "Timeformat"]
     rows = [parse_object_id(v) for v in object_ids]
     output = tabulate(rows, headers=headers, tablefmt="grid", disable_numparse=True, numalign="left", stralign="left")

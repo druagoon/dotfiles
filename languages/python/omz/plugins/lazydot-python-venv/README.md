@@ -1,1 +1,0 @@
-# lazydot-python-venv plugin

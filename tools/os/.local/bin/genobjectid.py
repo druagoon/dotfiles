@@ -1,6 +1,12 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "click>=8.5.1",
+# ]
+# ///
 
-"""Generate mongodb object id by date/datetime/timestamp"""
+"""Generate a MongoDB ObjectId from a date, datetime, or timestamp."""
 
 import datetime
 import time
@@ -13,6 +19,7 @@ MAX_OBJECT_ID_TS = 0xFFFFFFFF
 
 
 def str2time(date_string: str) -> int:
+    """Convert a supported date string or numeric timestamp into Unix seconds."""
     for fmt in FORMATS:
         try:
             dt = datetime.datetime.strptime(date_string, fmt)
@@ -26,6 +33,7 @@ def str2time(date_string: str) -> int:
 
 
 def gen_object_id(text: str) -> str:
+    """Build a zero-padded MongoDB ObjectId literal for the given time string."""
     try:
         ts = str2time(text)
     except ValueError as err:
@@ -42,6 +50,7 @@ def gen_object_id(text: str) -> str:
 @click.command(help="Generate mongodb object id by date/datetime/timestamp")
 @click.option("-t", "--text", default=None, help="datetime or timestamp string")
 def main(text: str | None) -> None:
+    """Print the generated MongoDB ObjectId."""
     if text is None or text == "":
         text = str(int(time.time()))
     print(gen_object_id(text))

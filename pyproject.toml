@@ -6,26 +6,16 @@ readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
   "click>=8.5.1",
-  "pika>=1.5.1",
   "pyperclip>=1.11.0",
-  "six>=1.17.0",
   "tabulate>=0.10.0",
 ]
 
 [dependency-groups]
 dev = [
-  "black>=26.12.0",
   "isort[colors]>=9.0.2",
-  "mypy>=2.4.1",
   "ruff>=0.17.6",
   "ty>=1.3.0",
-  "types-tabulate>=0.10.0.20261206",
 ]
-
-[tool.black]
-line-length = 120
-target-version = ["py314"]
-#skip-string-normalization = true
 
 [tool.isort]
 profile = "black"
@@ -44,14 +34,13 @@ line-ending = "lf"
 [tool.ruff.lint]
 ignore = [
   "E501",
-  "TC003",
   "TC006",
 ]
 select = [
   "ANN",
   "B",
   "C4",
-  # "D",
+  "D",
   "E",
   "F",
   "I",
@@ -63,6 +52,7 @@ select = [
   "RUF",
   "SIM",
   "TC",
+  "TID252",
   "UP",
   "W",
 ]
@@ -77,23 +67,6 @@ convention = "google"
 [tool.ruff.lint.isort]
 combine-as-imports = true
 force-wrap-aliases = true
-
-[tool.mypy]
-exclude_gitignore = true
-python_version = "3.14"
-strict = true
-strict_equality = true
-check_untyped_defs = true
-disallow_incomplete_defs = true
-disallow_untyped_decorators = true
-disallow_untyped_defs = true
-no_implicit_optional = true
-warn_no_return = true
-warn_redundant_casts = true
-warn_return_any = true
-warn_unreachable = true
-warn_unused_configs = true
-warn_unused_ignores = true
 
 [tool.ty.environment]
 python-version = "3.14"
