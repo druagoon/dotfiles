@@ -7,7 +7,7 @@ My dotfiles for configuring the development environment, managed by [rotz](https
 
 - [Prerequisites](#prerequisites)
   - [Enpass (Optional)](#enpass-optional)
-  - [Clash](#clash)
+  - [Clash Verge Rev](#clash-verge-rev)
   - [iTerm2 (Optional)](#iterm2-optional)
 - [Directory Structure](#directory-structure)
 - [Installation](#installation)
@@ -17,15 +17,11 @@ My dotfiles for configuring the development environment, managed by [rotz](https
 
 ### [Enpass](https://www.enpass.io/) (Optional)
 
-> Password and credentials mananger
+> Password and credentials manager
 
-### [Clash](https://github.com/Dreamacro/clash)
+### [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)
 
-> Rule-based custom proxy with GUI based on clash
-
-- [Clash Verge](https://github.com/clash-verge-rev/clash-verge-rev)
-- [ClashX Pro](https://install.appcenter.ms/users/clashx/apps/clashx-pro/distribution_groups/public)
-- [ClashX](https://github.com/yichengchen/clashX)
+> Rule-based custom proxy GUI powered by Mihomo (Clash Meta)
 
 ### [iTerm2](https://iterm2.com/) (Optional)
 
@@ -38,7 +34,7 @@ All modules follow a domain-driven two-level layout (`<category>/<module>`), usi
 - `ai/`: AI coding agents and local LLM tools (`agents`, `codex`, `kasetto`, `ollama`)
 - `apps/`: Desktop GUI applications and window/input utilities
 - `dev/`: General development tools, containers, databases, and editors (`cobra`, `docker`, `mysql`, `stow`, `vim`, `xcode`)
-- `languages/`: Programming languages and package tools (`go`, `java`, `python`, `rust`, `conda`, `pip`, `pypi`, `uv`)
+- `languages/`: Programming languages and package tools (`go`, `python`, `rust`, `conda`, `pip`, `pypi`, `uv`)
 - `lint/`: Linters, formatters, spell-checkers, and editor conventions (`autocorrect`, `cspell`, `editorconfig`, `mbake`, `rumdl`, `ryl`, `taplo`, `yamlfmt`)
 - `network/`: SSH, file transfer, proxies, and network diagnostics (`aria2`, `curl`, `nali`, `nmap`, `ssh`, `tssh`, `wget`)
 - `pkg/`: System-level package managers (`brew`, `scoop`, `sfsu`, `winget`)
@@ -48,7 +44,7 @@ All modules follow a domain-driven two-level layout (`<category>/<module>`), usi
 
 Within each module, common integration and configuration files follow these conventions:
 
-- `config/`: Application configuration targeting `~/.config/` (or platform equivalents) without a redundant `<app>` directory; filename exceptions that would duplicate `config` (for example `apps/ghostty/config`, `network/nali/config.yaml`) and direct `$HOME` dotfiles remain at the module root.
+- `config/`: Application configuration targeting `~/.config/` (or platform equivalents) without a redundant `<app>` directory; filename exceptions that would duplicate `config` (for example `network/nali/config.yaml`) and direct `$HOME` dotfiles remain at the module root.
 - `omz/`: Oh My Zsh plugins, themes, and completions targeting `~/.oh-my-zsh/custom/`.
 - `pwsh/`: PowerShell `profile.d` scripts targeting `~/.config/powershell/profile.d/`.
 

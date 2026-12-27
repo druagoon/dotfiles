@@ -1,4 +1,5 @@
 global:
   links:
+    # Kept as a reference template (not symlinked) because Codex writes machine-local runtime state to config.toml
     # config.toml: ~/.codex/config.toml
     rules: ~/.codex/rules

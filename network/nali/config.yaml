@@ -79,7 +79,6 @@ databases:
     download-urls:
       - https://cdn.jsdelivr.net/gh/4ft35t/cdn/src/cdn.yml
       - https://raw.githubusercontent.com/4ft35t/cdn/master/src/cdn.yml
-      - https://raw.githubusercontent.com/SukkaLab/cdn/master/src/cdn.yml
 selected:
   cdn: cdn
   ipv4: qqwry

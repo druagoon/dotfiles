@@ -41,4 +41,4 @@ autocorrect: ## Fix CJK spelling errors in markdown files
 
 .PHONY: help
 help: ## Print help messages
-	@./.make/help "$(MAKEFILE_LIST)"
+	@./.make/help $(MAKEFILE_LIST)

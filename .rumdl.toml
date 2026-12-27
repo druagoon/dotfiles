@@ -1,7 +1,6 @@
 [global]
 respect-gitignore = true
 disable = ["MD033"]
-exclude = []
 
 [MD013]
 line-length = 0

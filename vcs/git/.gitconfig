@@ -6,15 +6,6 @@
 	excludesfile = ~/.gitignore_global
 	attributesfile = ~/.gitattributes
 	quotepath = false
-	ignorecase = false
-
-[difftool "sourcetree"]
-	cmd = /usr/local/bin/bcomp \"$LOCAL\" \"$REMOTE\"
-	path = -ro
-
-[mergetool "sourcetree"]
-	cmd = /usr/local/bin/bcomp \"$LOCAL\" \"$REMOTE\" \"$BASE\" \"$MERGED\"
-	trustExitCode = true
 
 [tag]
 	sort = -version:refname

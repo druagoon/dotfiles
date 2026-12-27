@@ -1,6 +1,6 @@
 # https://www.gnu.org/software/stow/manual/
 #
-# ~/.stow.global.ignore: Files to be ignored by gnu 'stow'
+# ~/.stow-global-ignore: Files to be ignored by gnu 'stow'
 #
 # Comments and blank lines are allowed.
 #

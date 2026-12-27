@@ -212,7 +212,7 @@ url = "https://github.com/Prodesire/Python-Guide-CN.git"
 
 [[repository]]
 path = "~/Code/github/python-assets/ai-for-beginners"
-url = "http://github.com/microsoft/ai-for-beginners"
+url = "https://github.com/microsoft/ai-for-beginners.git"
 
 [[repository]]
 path = "~/Code/github/python-assets/django"
