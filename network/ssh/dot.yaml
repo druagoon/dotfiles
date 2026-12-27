@@ -1,9 +1,9 @@
 darwin|linux:
   links:
-    .ssh: ~/.ssh
     .ssh/config_unix: ~/.ssh/config
+    .ssh/hosts/unix: ~/.ssh/hosts/unix
 
 windows:
   links:
-    .ssh: ~/.ssh
     .ssh/config_windows: ~/.ssh/config
+    .ssh/hosts/windows: ~/.ssh/hosts/windows

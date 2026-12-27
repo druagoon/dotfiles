@@ -35,7 +35,7 @@ fmt-python: ## Format Python files
 
 .PHONY: autocorrect
 autocorrect: ## Fix CJK spelling errors in markdown files
-	autocorrect --fix **/*.md
+	autocorrect --fix .
 
 ##@ General
 

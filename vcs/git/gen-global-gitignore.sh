@@ -13,6 +13,8 @@ GITNR_ARGS=(
     "file:${HOME}/.config/gitnr/templates/User.gitignore"
 )
 HOME_PATTERN="$(printf '%s\n' "$HOME" | sed 's/[][\\.^$*|]/\\&/g')"
+TMP_FILE="$(mktemp "${GLOBAL_GITIGNORE}.XXXXXX")"
+trap 'rm -f "$TMP_FILE"' EXIT
 
 gitnr create "${GITNR_ARGS[@]}" \
     | sed "s|${HOME_PATTERN}|~|g" \
@@ -34,4 +36,6 @@ gitnr create "${GITNR_ARGS[@]}" \
             if (NR > 1) print top
             if (NR > 0) print middle
         }
-    ' >"$GLOBAL_GITIGNORE"
+    ' >"$TMP_FILE"
+
+mv "$TMP_FILE" "$GLOBAL_GITIGNORE"

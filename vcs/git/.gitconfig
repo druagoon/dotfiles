@@ -8,9 +8,6 @@
 	quotepath = false
 	ignorecase = false
 
-[safe]
-	directory = *
-
 [difftool "sourcetree"]
 	cmd = /usr/local/bin/bcomp \"$LOCAL\" \"$REMOTE\"
 	path = -ro
@@ -48,9 +45,9 @@
 	alias = config --get-regexp ^alias\\.
 	# Rewrite author/committer name/email in entire history
 	# git rewrite-name "old name" "new name"
-	rewrite-name = "!f() { old=\"$1\"; new=\"$2\"; git filter-repo --force --name-callback \"return b\\\"$new\\\" if name == b\\\"$old\\\" else name\"; }; f"
+	rewrite-name = "!f() { [ \"$#\" -eq 2 ] || { echo \"Usage: git rewrite-name <old> <new>\" >&2; return 1; }; OLD_NAME=\"$1\" NEW_NAME=\"$2\" git filter-repo --force --name-callback 'import os; old = os.environ[\"OLD_NAME\"].encode(); new = os.environ[\"NEW_NAME\"].encode(); return new if name == old else name'; }; f"
 	# git rewrite-email "old email" "new email"
-	rewrite-email = "!f() { old=\"$1\"; new=\"$2\"; git filter-repo --force --email-callback \"return b\\\"$new\\\" if email == b\\\"$old\\\" else email\"; }; f"
+	rewrite-email = "!f() { [ \"$#\" -eq 2 ] || { echo \"Usage: git rewrite-email <old> <new>\" >&2; return 1; }; OLD_EMAIL=\"$1\" NEW_EMAIL=\"$2\" git filter-repo --force --email-callback 'import os; old = os.environ[\"OLD_EMAIL\"].encode(); new = os.environ[\"NEW_EMAIL\"].encode(); return new if email == old else email'; }; f"
 
 	### Reset aliases
 	# Discard all local changes in working directory
