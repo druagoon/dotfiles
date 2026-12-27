@@ -1,9 +1,15 @@
+linux:
+  links:
+    config/.ryl.toml: ~/.config/ryl/ryl.toml
+
 darwin:
   links:
     config/.ryl.toml: ~/.config/ryl/ryl.toml
   installs: brew install ryl
 
 windows:
+  links:
+    config/.ryl.toml: ~/AppData/Roaming/ryl/ryl.toml
   installs:
     cmd: uv tool install ryl
     depends:
