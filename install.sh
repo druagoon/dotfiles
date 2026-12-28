@@ -166,6 +166,7 @@ install_deps() {
         git
         gnu-sed
         go
+        starship
         uv
         zsh
         druagoon/brew/icli

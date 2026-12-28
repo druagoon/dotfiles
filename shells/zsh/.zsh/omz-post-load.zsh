@@ -19,3 +19,7 @@
         unfunction omz_post_add_user_env_paths 2>/dev/null
     }
 }
+
+if [[ "${TERM:-dumb}" != dumb && -z "${STARSHIP_SHELL:-}" ]] && (($+commands[starship])); then
+    eval "$(starship init zsh)"
+fi

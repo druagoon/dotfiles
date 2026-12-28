@@ -23,7 +23,7 @@ Follow `~/.agents/guides/shell.md` (unbraced `$var` and `$1`–`$9` by default).
 
 Preserve these repository-specific `${...}` exceptions:
 
-- Continuous prompt and color concatenations in `shells/zsh/omz/themes/lazydot.zsh-theme` and `shells/bash/.bashrc.d/plugins/shell.sh` (`host="${user}${at}${hostname}"`).
+- Continuous prompt and color concatenations in `shells/bash/.bashrc.d/plugins/shell.sh` (`host="${user}${at}${hostname}"`).
 - URL templates `"http://${host}:${port}"` in `shells/zsh/omz/plugins/lazydot-shellproxy/lazydot-shellproxy.plugin.zsh` and `shells/bash/.bashrc.d/plugins/shellproxy.sh`.
 
 Because `shfmt` and `shellcheck` do not automatically enforce unbraced `$var` style, verify shell script changes with:

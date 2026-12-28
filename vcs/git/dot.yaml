@@ -11,4 +11,3 @@ windows:
 darwin:
   links:
     omz/plugins/lazydot-git: ~/.oh-my-zsh/custom/plugins/lazydot-git
-    omz/plugins/lazydot-git-prompt: ~/.oh-my-zsh/custom/plugins/lazydot-git-prompt

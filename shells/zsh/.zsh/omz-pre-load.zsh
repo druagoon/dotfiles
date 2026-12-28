@@ -21,8 +21,8 @@ zstyle ':omz:update' mode disabled
 # Disable magic functions
 DISABLE_MAGIC_FUNCTIONS="true"
 
-# Name of the theme to load
-ZSH_THEME="lazydot"
+# Starship initializes after Oh My Zsh.
+ZSH_THEME=""
 
 # Zsh custom directory
 ZSH_CUSTOM="$ZSH/custom"
@@ -44,7 +44,6 @@ plugins=(
     docker
     git
     git-flow
-    git-prompt
     npm
     wd
 )
