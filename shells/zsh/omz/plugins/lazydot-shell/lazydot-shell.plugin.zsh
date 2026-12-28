@@ -1,3 +1,5 @@
+#!/usr/bin/env zsh
+
 alias ls='ls --color=auto'
 alias lsa='ls -A'
 alias ll='ls -lh'
