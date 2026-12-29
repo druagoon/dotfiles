@@ -1,8 +1,8 @@
 {
   "files.associations": {
     "**/direnv/.envrc.*": "shellscript",
-    "**/.ssh/config_*": "ssh_config",
-    "**/.ssh/hosts/**/*.conf": "ssh_config",
+    "**/ssh/config": "ssh_config",
+    "**/ssh/config.d/**/*.conf": "ssh_config",
     "**/git/config/conf.d/config.*": "ini"
   },
   "github.copilot.chat.commitMessageGeneration.instructions": [

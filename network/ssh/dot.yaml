@@ -1,9 +1,12 @@
+global:
+  links:
+    config: ~/.ssh/config
+    config.d/public: ~/.ssh/config.d/public
+
 darwin|linux:
   links:
-    .ssh/config_unix: ~/.ssh/config
-    .ssh/hosts/unix: ~/.ssh/hosts/unix
+    config.d/defaults.unix.conf: ~/.ssh/config.d/defaults.conf
 
 windows:
   links:
-    .ssh/config_windows: ~/.ssh/config
-    .ssh/hosts/windows: ~/.ssh/hosts/windows
+    config.d/defaults.windows.conf: ~/.ssh/config.d/defaults.conf

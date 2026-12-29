@@ -114,6 +114,8 @@ brew "mtr"
 brew "nali"
 # Open source visual route tracking CLI tool
 brew "nexttrace"
+# Port scanning utility for large networks
+brew "nmap"
 # Manage multiple Node.js versions
 brew "nvm"
 # OpenBSD freely-licensed SSH connectivity tools

@@ -1,2 +1,5 @@
+darwin:
+  installs: brew install nmap
+
 windows:
   installs: scoop install nmap

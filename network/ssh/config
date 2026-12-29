@@ -1,0 +1,14 @@
+# 1. Machine-local host/rule overrides (highest priority)
+Include config.d/local/*.conf
+
+# 2. Private hosts
+Include config.d/private/*.conf
+
+# 3. Public hosts
+Include config.d/public/*.conf
+
+# 4. Machine-local Host * fallbacks (optional)
+Include config.d/local-defaults.conf
+
+# 5. Global Host * fallbacks (platform-specific)
+Include config.d/defaults.conf

@@ -137,6 +137,49 @@ setup_dirs() {
     fi
 }
 
+setup_ssh() {
+    local ssh_dir="$HOME/.ssh"
+    local -a dirs=(
+        "$ssh_dir"
+        "$ssh_dir/config.d"
+        "$ssh_dir/config.d/local"
+        "$ssh_dir/config.d/private"
+        "$ssh_dir/keys"
+        "$ssh_dir/sockets"
+    )
+    local d f
+
+    for d in "${dirs[@]}"; do
+        if [[ ! -L "$d" ]]; then
+            mkdir -p "$d"
+            chmod 700 "$d"
+        fi
+    done
+
+    for f in "$ssh_dir"/keys/* "$ssh_dir"/id_*; do
+        [[ -f "$f" && ! -L "$f" ]] || continue
+        if [[ "$f" == *.pub ]]; then
+            chmod 644 "$f"
+        else
+            chmod 600 "$f"
+        fi
+    done
+
+    for f in \
+        "$ssh_dir/config" \
+        "$ssh_dir/authorized_keys" \
+        "$ssh_dir/known_hosts" \
+        "$ssh_dir/known_hosts.old" \
+        "$ssh_dir/config.d/local-defaults.conf" \
+        "$ssh_dir"/config.d/local/*.conf \
+        "$ssh_dir"/config.d/private/*.conf; do
+        [[ -f "$f" && ! -L "$f" ]] || continue
+        chmod 600 "$f"
+    done
+
+    log_ok ssh
+}
+
 install_brew() {
     if [[ ! -x "$BREW_EXEC" ]]; then
         bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -166,6 +209,7 @@ install_deps() {
         git
         gnu-sed
         go
+        nmap
         starship
         uv
         zsh
@@ -315,6 +359,7 @@ main() {
 
     log_info "Bootstrapping dotfiles environment"
     setup_dirs
+    setup_ssh
     install_brew
     clone_dotfiles
     install_deps
