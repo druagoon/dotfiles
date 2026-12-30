@@ -1,68 +1,68 @@
-tap "druagoon/brew"
-tap "homebrew/bundle"
-tap "homebrew/services"
-tap "mongodb/brew"
-# Run your GitHub Actions locally
-brew "act"
+tap "druagoon/brew", trusted: true
+tap "pivoshenko/tap", trusted: true
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
-# TIFF library and utilities
-brew "libtiff"
-# Color management engine supporting ICC profiles
-brew "little-cms2"
-# Image format providing lossless and lossy compression for web images
-brew "webp"
-# New file format for still image compression
-brew "jpeg-xl"
 # Easily create and use cli based on bash script
 brew "argc"
+# Download with resuming and segmented downloading
+brew "aria2"
+# Linter and formatter to improve copywriting, correct spaces, words between CJK
+brew "autocorrect"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# Mozilla CA certificate store
-brew "ca-certificates"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
-# C library implementing the SSH2 protocol
-brew "libssh2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
+# Implementation of the DNS protocols
+brew "bind"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
+# Cargo plugin to generate list of all licenses for a crate
+brew "cargo-about"
+# Audit Cargo.lock files for crates with security vulnerabilities
+brew "cargo-audit"
 # Binary installation for rust projects
 brew "cargo-binstall"
+# Cargo plugin for linting your dependencies
+brew "cargo-deny"
 # Utility for managing cargo dependencies from the command-line
 brew "cargo-edit"
 # Show what Rust code looks like with macros expanded
 brew "cargo-expand"
+# Use pre-existing git repositories as templates
+brew "cargo-generate"
+# Cargo subcommand to provide options for testing and continuous integration
+brew "cargo-hack"
 # Cargo subcommand for displaying when Rust dependencies are out of date
 brew "cargo-outdated"
 # Cargo subcommand `release`: everything about releasing a rust crate
 brew "cargo-release"
-# Find unused dependencies in Cargo.toml
-brew "cargo-udeps"
+# Detect and remove unused dependencies from `Cargo.toml` in Rust projects
+brew "cargo-shear"
 # Cargo subcommand for checking and applying updates to installed executables
 brew "cargo-update"
 # Cross-platform make
 brew "cmake"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
-# C/C++ and Java libraries for Unicode and globalization
-brew "icu4c@76"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
 # Spell checker for code
 brew "cspell"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Load/unload environment variables based on $PWD
 brew "direnv"
+# Command-line DNS Client for Humans
+brew "doggo"
+# Convert text between DOS, UNIX, and Mac formats
+brew "dos2unix"
+# Modern, maintained replacement for ls
+brew "eza"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
-# Library for JPEG-2000 image manipulation
-brew "openjpeg"
-# Image processing and image analysis library
-brew "leptonica"
-# OCR (Optical Character Recognition) engine
-brew "tesseract"
-# Play, record, convert, and stream audio and video
+# Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Collection of GNU find, xargs, and locate
 brew "findutils"
@@ -78,30 +78,34 @@ brew "gh"
 brew "git"
 # Highly customizable changelog generator
 brew "git-cliff"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# Create `.gitignore` using templates from TopTal, GitHub or your own collection
+brew "gitnr"
 # GNU implementation of the famous stream editor
 brew "gnu-sed"
 # GNU version of the tar archiving utility
 brew "gnu-tar"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
+# Ping, but with a graph
+brew "gping"
 # GNU grep, egrep and fgrep
 brew "grep"
-# Extremely fast Python package installer and resolver, written in Rust
-brew "uv"
-# Modern, extensible Python project management
-brew "hatch"
 # Kubernetes package manager
 brew "helm"
 # Improved top (interactive process viewer)
 brew "htop"
+# Command-line benchmarking tool
+brew "hyperfine"
 # Update of iperf: measures TCP, UDP, and SCTP bandwidth
 brew "iperf3"
 # Official CLI for the IPinfo IP Address API
 brew "ipinfo-cli"
-# Sort Python imports automatically
-brew "isort"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
+# Handy way to save and run project-specific commands
+brew "just"
 # Kubernetes command-line interface
 brew "kubernetes-cli"
 # Tools for zmodem/xmodem/ymodem file transfer
@@ -110,30 +114,44 @@ brew "lrzsz"
 brew "mas"
 # 'traceroute' and 'ping' in a single tool
 brew "mtr"
+# Open source relational database management system
+brew "mysql-client@8.4"
 # Tool for querying IP geographic information and CDN provider
 brew "nali"
 # Open source visual route tracking CLI tool
 brew "nexttrace"
+# HTTP(S) server and reverse proxy, and IMAP/POP3 proxy server
+brew "nginx"
 # Port scanning utility for large networks
 brew "nmap"
-# Manage multiple Node.js versions
-brew "nvm"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
 # OpenBSD freely-licensed SSH connectivity tools
 brew "openssh"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
-# Python version management
-brew "pyenv"
+# PNG image optimizing utility
+brew "pngquant"
 # Persistent key-value database, with built-in net interface
 brew "redis"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Utility that provides fast incremental file transfer
+brew "rsync"
 # Extremely fast Python linter, written in Rust
 brew "ruff"
+# Markdown Linter and Formatter written in Rust
+brew "rumdl"
+# Fast YAML linter and formatter written in Rust
+brew "ryl"
 # Autoformat shell script source code
 brew "shfmt"
 # SMART hard drive monitoring
 brew "smartmontools"
+# SQL linter and auto-formatter for Humans
+brew "sqlfluff"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
@@ -152,8 +170,16 @@ brew "texinfo"
 brew "tokei"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Highly OpenSSH-compatible client with extended features
+brew "trzsz-ssh"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
 # Internet file retriever
 brew "wget"
+# Platform for building proxies to bypass network restrictions
+brew "xray"
+# Extensible command-line tool to format YAML files
+brew "yamlfmt"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # Feature-rich command-line audio/video downloader
@@ -164,28 +190,36 @@ brew "zsh"
 brew "druagoon/brew/git-cm"
 # Personal command-line tool includes various commonly used utilities
 brew "druagoon/brew/icli"
-# High-performance, schema-free, document-oriented database
-brew "mongodb/brew/mongodb-community"
+# Fully cross platform dotfile manager and dev environment bootstrapper
+brew "druagoon/brew/rotz"
+# Generate a bash cli script using argc
+brew "druagoon/brew/shinc"
+# A declarative AI agent environment manager, written in Rust.
+brew "pivoshenko/tap/kasetto"
 # Application launcher and productivity software
 cask "alfred"
 # iOS App Store alternative
 cask "altserver"
+# Agent orchestration platform
+cask "antigravity"
 # Application uninstaller
 cask "appcleaner"
-# Opensource IDE for exploring and testing api's
+# Compare files and folders
+cask "beyond-compare"
+# Open source IDE for exploring and testing APIs
 cask "bruno"
 # E-books management software
 cask "calibre"
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
-# AI chatbot for many LLMs
-cask "chatwise"
-# Desktop client that supports multiple LLM providers
-cask "cherry-studio"
 # Continuation of Clash Verge - A Clash Meta GUI based on Tauri
 cask "clash-verge-rev"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
 # API documentation browser and code snippet manager
 cask "dash"
+# Plugin-based AI agent desktop application
+cask "deepseek-harness"
 # Utilities designed to make common development tasks easier
 cask "devtoys"
 # Voice and text chat software
@@ -196,75 +230,90 @@ cask "downie"
 cask "easydict"
 # Web browser
 cask "firefox"
+# Monospaced coding face with a tall lowercase and programming ligatures
+cask "font-jetbrains-mono"
+# Sans serif and coding typefaces for Chinese, Japanese and Korean
+cask "font-sarasa-gothic"
+# Native desktop AI assistant from Google
+cask "google-gemini"
+# Extensible coding agent for the terminal
+cask "grok-build"
 # Utility to hide menu bar items
 cask "hiddenbar"
-# Testing client for REST, GraphQL, and HTTP APIs
-cask "httpie"
 # Free and open-source media player
 cask "iina"
 # Tool for multi-language users
 cask "input-source-pro"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
+# Enable generative AI features in iTerm2
+cask "itermai"
 # Open-source screen recorder built with web technology
 cask "kap"
-# Organize and sort apps and folders on LaunchPad following specific rules
-cask "launchpadder"
+# Discover, download, and run local LLMs
+cask "lm-studio"
+# Window manager
+cask "loop"
 # Display technical and tag data for video and audio files
 cask "mediainfo"
 # Modern GUI for Redis
 cask "medis"
-# Minimal installer for conda
-cask "miniconda"
+# Deep clean, analyze, and optimize app
+cask "mole-app"
 # Smooths scrolling and set mouse scroll directions independently
 cask "mos"
 # Markdown writing, note taking, and static blog generator app
 cask "mweb-pro"
-# Get up and running with large language models locally
-cask "ollama"
+# Database administration and development tool
+cask "navicat-premium-lite"
 # All system and utility switches in one place
 cask "one-switch"
+# Cloud storage client
+cask "onedrive"
 # Replacement for Docker Desktop
 cask "orbstack"
+# Terminal emulator built for code agents
+cask "otty"
 # PDF reader, editor and annotator
 cask "pdf-expert"
 # Converts and edits video, audio or image files
 cask "permute"
 # Used to access context-specific actions when text is selected
 cask "popclip"
+# Proxy client
+cask "proxifier"
 # HTTP debugging proxy
 cask "proxyman"
-# Control your tools with a few keystrokes
-cask "raycast"
 # GUI for streamlined Redis application development
 cask "redis-insight"
 # Screenshot measurement and annotation tool
 cask "shottr"
 # Graphical client for Git version control
 cask "sourcetree"
-# Network toolbox
-cask "surge"
 # Quicklook extension for source files
 cask "syntax-highlight"
+# Native GUI tool for relational databases
+cask "tableplus"
 # Messaging app with a focus on speed and security
 cask "telegram"
 # Desktop client for Telegram messenger
 cask "telegram-desktop"
-# Extract text from images and other digital documents
-cask "textsniper"
+# Menu bar manager
+cask "thaw"
 # Configurable document editor that supports Markdown
 cask "typora"
+# NetEase UU remote desktop access and control tool
+cask "uuremote"
 # Open-source code editor
 cask "visual-studio-code"
-mas "AdGuard for Safari", id: 1440147259
-mas "AnyKit", id: 1435159279
+# Shows a files cryptographic signing information
+cask "whatsyoursign"
+mas "AdGuard Mini", id: 1440147259
 mas "Apple Configurator", id: 1037126344
 mas "Bob", id: 1630034110
 mas "DockX", id: 6452276577
 mas "Enpass", id: 732710998
-mas "Futubull Legacy", id: 664513913
 mas "GarageBand", id: 682658836
-mas "Immersive Translate", id: 6447957425
 mas "iMovie", id: 408981434
 mas "Infuse", id: 1136220934
 mas "Keynote", id: 409183694
@@ -276,49 +325,50 @@ mas "Microsoft OneNote", id: 784801555
 mas "Microsoft Outlook", id: 985367838
 mas "Microsoft PowerPoint", id: 462062816
 mas "Microsoft Word", id: 462054704
-mas "Moom Classic", id: 419330170
 mas "NetEaseMusic", id: 944848654
 mas "Numbers", id: 409203825
-mas "OneDrive", id: 823766827
 mas "OneTab", id: 1540160809
-mas "OpenCat", id: 6445999201
 mas "Pages", id: 409201541
 mas "PasteNow", id: 1552536109
-mas "Slack", id: 803453959
+mas "Quantumult X", id: 1443988620
+mas "Shadowrocket", id: 932747118
 mas "SnippetsLab", id: 1006087419
 mas "TencentMeeting", id: 1484048379
 mas "The Unarchiver", id: 425424353
-mas "Twitter", id: 409789998
-mas "Userscripts-Mac-App", id: 1463298887
+mas "Trancy", id: 6475386403
+mas "Userscripts", id: 1463298887
 mas "Velja", id: 1607635845
 mas "WeChat", id: 836500024
 mas "WeCom", id: 1189898970
 mas "Whisper Transcription", id: 1668083311
 mas "Xcode", id: 497799835
 vscode "ahmadalli.vscode-nginx-conf"
-vscode "alexdima.copy-relative-path"
-vscode "bierner.markdown-mermaid"
+vscode "akamud.vscode-theme-onelight"
+vscode "astral-sh.ty"
+vscode "barnim.markdown-code-copy-button"
+vscode "bluebrown.yamlfmt"
 vscode "burkeholland.simple-react-snippets"
 vscode "charliermarsh.ruff"
 vscode "christian-kohler.path-intellisense"
-vscode "codeium.codeium"
 vscode "coolbear.systemd-unit-file"
-vscode "davidanson.vscode-markdownlint"
+vscode "cweijan.vscode-office"
 vscode "dbaeumer.vscode-eslint"
+vscode "docker.docker"
 vscode "donjayamanne.githistory"
 vscode "eamodio.gitlens"
 vscode "ecmel.vscode-html-css"
 vscode "editorconfig.editorconfig"
 vscode "esbenp.prettier-vscode"
+vscode "eshojaei.mbake-makefile-formatter"
 vscode "formulahendry.auto-rename-tag"
 vscode "foxundermoon.shell-format"
-vscode "github.copilot"
-vscode "github.copilot-chat"
 vscode "github.vscode-github-actions"
 vscode "golang.go"
+vscode "gunnibusch.brew-vscode"
+vscode "huacnlee.autocorrect"
 vscode "jebbs.plantuml"
-vscode "jeff-hykin.better-shellscript-syntax"
 vscode "k--kato.intellij-idea-keybindings"
+vscode "ketho.wow-api"
 vscode "leetcode.vscode-leetcode"
 vscode "lextudio.restructuredtext"
 vscode "luggage66.awk"
@@ -326,12 +376,12 @@ vscode "mechatroner.rainbow-csv"
 vscode "mikestead.dotenv"
 vscode "mkhl.direnv"
 vscode "mrmlnc.vscode-json5"
+vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
-vscode "ms-python.black-formatter"
 vscode "ms-python.debugpy"
-vscode "ms-python.isort"
 vscode "ms-python.python"
 vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
 vscode "ms-vscode-remote.remote-containers"
 vscode "ms-vscode-remote.remote-ssh"
 vscode "ms-vscode-remote.remote-ssh-edit"
@@ -340,30 +390,53 @@ vscode "ms-vscode.makefile-tools"
 vscode "ms-vscode.powershell"
 vscode "ms-vscode.remote-explorer"
 vscode "ms-vscode.remote-server"
+vscode "ms-vscode.vscode-chat-customizations-evaluations"
 vscode "msjsdiag.vscode-react-native"
 vscode "mtxr.sqltools"
+vscode "nefrob.vscode-just-syntax"
+vscode "njpwerner.autodocstring"
 vscode "octref.vetur"
 vscode "oderwat.indent-rainbow"
+vscode "openai.chatgpt"
+vscode "openai.codex-audio"
+vscode "owenlamont.ryl"
 vscode "quicktype.quicktype"
 vscode "raynigon.nginx-formatter"
 vscode "redhat.vscode-yaml"
 vscode "remisa.shellman"
 vscode "richie5um2.vscode-sort-json"
 vscode "rlnt.keep-a-changelog"
-vscode "rooveterinaryinc.roo-cline"
 vscode "rust-lang.rust-analyzer"
+vscode "rvben.rumdl"
 vscode "sharat.vscode-brewfile"
+vscode "shd101wyy.markdown-preview-enhanced"
 vscode "shopify.ruby-lsp"
-vscode "stkb.rewrap"
+vscode "shopify.theme-check-vscode"
+vscode "stanzilla.vscode-wow-toc"
 vscode "streetsidesoftware.code-spell-checker"
 vscode "sumneko.lua"
+vscode "takumii.markdowntable"
 vscode "tamasfe.even-better-toml"
+vscode "tomoki1207.pdf"
 vscode "trond-snekvik.simple-rst"
 vscode "tyriar.vscode-terminal-here"
 vscode "vadimcn.vscode-lldb"
+vscode "vizards.deepseek-v4-for-copilot"
 vscode "vscode-icons-team.vscode-icons"
 vscode "vue.volar"
-vscode "webfreak.debug"
+vscode "xicilion.markdown-viewer-extension"
 vscode "yzhang.markdown-all-in-one"
 vscode "zhouronghui.propertylist"
 vscode "zhuangtongfa.material-theme"
+go "github.com/lintingzhen/commitizen-go"
+go "github.com/royeo/git-checkout-branch"
+cargo "cargo-machete"
+cargo "cargo-semver-checks"
+cargo "taplo-cli", source: "https://github.com/tamasfe/taplo.git?branch=master"
+uv "hatch"
+uv "jupyterlab", with: ["httpx"]
+uv "marimo"
+uv "mbake"
+uv "uv-bump"
+npm "@cspell/dict-mime-types"
+npm "prettier"
