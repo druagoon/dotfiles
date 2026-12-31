@@ -38,9 +38,12 @@ function shellproxy {
             }
         }
         'enable' {
-            $proxyHost = if ($env:DOT_PROXY_HOST) { $env:DOT_PROXY_HOST } else { '127.0.0.1' }
-            $proxyPort = if ($env:DOT_PROXY_PORT) { $env:DOT_PROXY_PORT } else { '7890' }
-            $proxyUrl = "http://${proxyHost}:${proxyPort}"
+            $proxyAddr = if ([string]::IsNullOrEmpty($env:DOT_PROXY_ADDR)) { '127.0.0.1:7890' } else { $env:DOT_PROXY_ADDR }
+            if ($proxyAddr -notmatch '^(?:\[([^\[\]/\s]+)\]|([^:\[\]/\s]+)):([1-9][0-9]{0,4})$' -or [int]$Matches[3] -gt 65535) {
+                Write-Error "shellproxy: invalid DOT_PROXY_ADDR '$proxyAddr'. Expected host:port or [ipv6]:port."
+                return
+            }
+            $proxyUrl = "http://$proxyAddr"
             $noProxy = if ($env:DOT_NO_PROXY) { $env:DOT_NO_PROXY } else { '127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12' }
 
             $env:HTTP_PROXY = $proxyUrl
@@ -66,19 +69,22 @@ function shellproxy {
 
 # Auto-enable proxy before loading profile.d scripts when no proxy is configured and the port is reachable
 if (-not ($env:HTTP_PROXY -or $env:HTTPS_PROXY -or $env:ALL_PROXY -or $env:http_proxy -or $env:https_proxy -or $env:all_proxy)) {
-    $proxyHost = if ($env:DOT_PROXY_HOST) { $env:DOT_PROXY_HOST } else { '127.0.0.1' }
-    $proxyPort = if ($env:DOT_PROXY_PORT) { [int]$env:DOT_PROXY_PORT } else { 7890 }
-    $tcp = [System.Net.Sockets.TcpClient]::new()
-    try {
-        if ($tcp.ConnectAsync($proxyHost, $proxyPort).Wait(100) -and $tcp.Connected) {
-            shellproxy enable
+    $proxyAddr = if (Test-Path Env:DOT_PROXY_ADDR) { $env:DOT_PROXY_ADDR } else { '127.0.0.1:7890' }
+    if ($proxyAddr -match '^(?:\[([^\[\]/\s]+)\]|([^:\[\]/\s]+)):([1-9][0-9]{0,4})$' -and [int]$Matches[3] -le 65535) {
+        $proxyHost = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
+        $proxyPort = [int]$Matches[3]
+        $tcp = [System.Net.Sockets.TcpClient]::new()
+        try {
+            if ($tcp.ConnectAsync($proxyHost, $proxyPort).Wait(100) -and $tcp.Connected) {
+                shellproxy enable
+            }
         }
-    }
-    catch {
-        # Proxy port unreachable; leave proxy disabled
-    }
-    finally {
-        $tcp.Dispose()
+        catch {
+            # Proxy port unreachable; leave proxy disabled
+        }
+        finally {
+            $tcp.Dispose()
+        }
     }
 }
 
