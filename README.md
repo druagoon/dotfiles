@@ -35,10 +35,10 @@ All modules follow a domain-driven two-level layout (`<category>/<module>`), usi
 - `ai/`: AI coding agents and local LLM tools (`agents`, `codex`, `kasetto`, `ollama`)
 - `apps/`: Desktop GUI applications and window/input utilities
 - `dev/`: General development tools, containers, databases, and editors (`docker`, `mysql`, `stow`, `vim`, `xcode`)
-- `languages/`: Programming languages and package tools (`go`, `node`, `python`, `rust`, `conda`, `pip`, `pypi`, `uv`)
+- `languages/`: Programming languages, runtimes, and toolchains (`go`, `node`, `python`, `rust`)
 - `lint/`: Linters, formatters, spell-checkers, and editor conventions (`autocorrect`, `cspell`, `editorconfig`, `mbake`, `rumdl`, `ryl`, `taplo`, `yamlfmt`)
 - `network/`: SSH, file transfer, proxies, and network diagnostics (`aria2`, `curl`, `nali`, `nmap`, `ssh`, `tssh`, `wget`)
-- `pkg/`: System-level package managers (`brew`, `cargo-binstall`, `mas`, `scoop`, `sfsu`, `winget`)
+- `pkg/`: Package managers, registries, and related utilities (`brew`, `cargo-binstall`, `conda`, `mas`, `pip`, `pypi`, `scoop`, `sfsu`, `uv`, `winget`)
 - `shells/`: Shell configs, environment management, prompts, and Oh My Zsh customizations (`bash`, `direnv`, `pwsh`, `starship`, `zsh`)
 - `tools/`: Media utilities and local scripts (`ffmpeg`, `gsudo`, `os`, `yt-dlp`)
 - `vcs/`: Version control systems and repository helpers (`git`, `gitnr`, `github-cli`, `posh-git`)
@@ -59,10 +59,10 @@ curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/main/install.sh |
 
 Supported environment variables:
 
-| Variable                | Default                                  | Description                                                                                             |
-| ----------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `DOTFILES_ROOT`       | `~/.dotfiles`                          | Local path where the repository is cloned.                                                              |
-| `DOTFILES_GIT_REMOTE` | `https://github.com/druagoon/dotfiles` | Git remote URL used when cloning the repository.                                                        |
+| Variable              | Default                                | Description                                                                                         |
+| --------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `DOTFILES_ROOT`       | `~/.dotfiles`                          | Local path where the repository is cloned.                                                          |
+| `DOTFILES_GIT_REMOTE` | `https://github.com/druagoon/dotfiles` | Git remote URL used when cloning the repository.                                                    |
 | `PROXY_ADDR`          | `127.0.0.1:7890`                       | `host:port` auto-probed when no standard proxy env var is set; set to `""` to disable auto-probing. |
 
 When running over a pipe, pass environment variables to `bash`:
@@ -82,7 +82,7 @@ rotz link
 Use `rotz install` with module paths to install selected tools and their dependencies:
 
 ```shell
-rotz install /languages/uv /lint/cspell /vcs/gitnr
+rotz install /pkg/uv /lint/cspell /vcs/gitnr
 ```
 
 On Windows, install PowerShell 7 before running `rotz install` because the repository uses `pwsh` to execute commands.

@@ -6,4 +6,4 @@ darwin|windows:
   installs:
     cmd: uv python install
     depends:
-      - /languages/uv
+      - /pkg/uv

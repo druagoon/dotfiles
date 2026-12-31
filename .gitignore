@@ -243,3 +243,6 @@ GNUmakefile
 
 # Local
 .local/
+
+# Track only the repository PyPI configuration template.
+!/pkg/pypi/.pypirc

@@ -6,4 +6,4 @@ darwin|windows:
   installs:
     cmd: uv tool install mbake
     depends:
-      - /languages/uv
+      - /pkg/uv

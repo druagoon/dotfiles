@@ -13,4 +13,4 @@ windows:
   installs:
     cmd: uv tool install ryl
     depends:
-      - /languages/uv
+      - /pkg/uv
