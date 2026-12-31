@@ -1,4 +1,7 @@
 windows:
   links:
     pwsh/profile.d/sfsu.ps1: ~/.config/powershell/profile.d/sfsu.ps1
-  installs: scoop install sfsu
+  installs:
+    cmd: scoop install sfsu
+    depends:
+      - /pkg/scoop

@@ -11,4 +11,7 @@ darwin:
 windows:
   links:
     config/uv.toml: ~/AppData/Roaming/uv/uv.toml
-  installs: scoop install uv
+  installs:
+    cmd: scoop install uv
+    depends:
+      - /pkg/scoop

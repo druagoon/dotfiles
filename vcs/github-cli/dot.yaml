@@ -1,2 +1,5 @@
+darwin:
+  installs: brew install gh
+
 windows:
   installs: winget install -e --id GitHub.cli

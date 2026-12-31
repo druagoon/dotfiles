@@ -1,2 +1,5 @@
 windows:
   installs: winget install -e --id ClashVergeRev.ClashVergeRev
+
+darwin:
+  installs: brew install --cask clash-verge-rev

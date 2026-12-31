@@ -6,3 +6,4 @@ darwin:
     .zprofile: ~/.zprofile
     .zshenv: ~/.zshenv
     .zshrc: ~/.zshrc
+  installs: brew install zsh

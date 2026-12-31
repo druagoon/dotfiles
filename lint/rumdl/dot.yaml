@@ -6,4 +6,7 @@ darwin:
   installs: brew install rumdl
 
 windows:
-  installs: scoop install rumdl
+  installs:
+    cmd: scoop install rumdl
+    depends:
+      - /pkg/scoop

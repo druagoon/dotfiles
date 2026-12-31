@@ -1,2 +1,5 @@
 windows:
-  installs: scoop install ventoy
+  installs:
+    cmd: scoop install ventoy
+    depends:
+      - /pkg/scoop

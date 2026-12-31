@@ -9,10 +9,13 @@ darwin:
   installs: brew install pivoshenko/tap/kasetto
 
 windows:
-  installs: |-
-    if (-not (scoop bucket list | Where-Object Name -eq 'kasetto')) {
-      scoop bucket add kasetto https://github.com/pivoshenko/scoop-bucket
-      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    }
-    scoop install kasetto/kasetto
-    exit $LASTEXITCODE
+  installs:
+    cmd: |-
+      if (-not (scoop bucket list | Where-Object Name -eq 'kasetto')) {
+        scoop bucket add kasetto https://github.com/pivoshenko/scoop-bucket
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      }
+      scoop install kasetto/kasetto
+      exit $LASTEXITCODE
+    depends:
+      - /pkg/scoop

@@ -6,4 +6,7 @@ darwin:
 windows:
   links:
     config/tssh.conf: ~/.tssh.conf
-  installs: scoop install tssh
+  installs:
+    cmd: scoop install tssh
+    depends:
+      - /pkg/scoop

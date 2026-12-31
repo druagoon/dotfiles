@@ -3,3 +3,6 @@ global:
     .bashrc.d: ~/.bashrc.d
     .bash_profile: ~/.bash_profile
     .bashrc: ~/.bashrc
+
+darwin:
+  installs: brew install bash

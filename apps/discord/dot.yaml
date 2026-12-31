@@ -1,2 +1,5 @@
 windows:
   installs: winget install -e --id Discord.Discord
+
+darwin:
+  installs: brew install --cask discord

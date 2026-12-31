@@ -1,0 +1,8 @@
+darwin:
+  installs: brew install node
+
+windows:
+  installs:
+    cmd: scoop install nodejs
+    depends:
+      - /pkg/scoop

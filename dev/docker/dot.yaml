@@ -1,3 +1,4 @@
-darwin|linux:
+darwin:
   links:
     .local/bin/dpull: ~/.local/bin/dpull
+  installs: brew install --cask orbstack

@@ -8,4 +8,7 @@ darwin:
 windows:
   links:
     pwsh/profile.d/90-starship.ps1: ~/.config/powershell/profile.d/90-starship.ps1
-  installs: scoop install starship
+  installs:
+    cmd: scoop install starship
+    depends:
+      - /pkg/scoop

@@ -1,2 +1,5 @@
 windows:
   installs: winget install -e --id 9NT1R1C2HH7J
+
+darwin:
+  installs: brew install --cask chatgpt

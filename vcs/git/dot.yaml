@@ -5,9 +5,10 @@ global:
     .gitconfig: ~/.gitconfig
     .gitignore_global: ~/.gitignore_global
 
-windows:
-  installs: winget install -e --id Git.Git
-
 darwin:
   links:
     omz/plugins/lazydot-git: ~/.oh-my-zsh/custom/plugins/lazydot-git
+  installs: brew install git
+
+windows:
+  installs: winget install -e --id Git.Git

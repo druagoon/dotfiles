@@ -1,2 +1,8 @@
 windows:
   installs: winget install -e --id Sinew.Enpass
+
+darwin:
+  installs:
+    cmd: mas install 732710998
+    depends:
+      - /pkg/mas

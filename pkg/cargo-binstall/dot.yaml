@@ -1,0 +1,8 @@
+darwin:
+  installs: brew install cargo-binstall
+
+windows:
+  installs:
+    cmd: scoop install cargo-binstall
+    depends:
+      - /pkg/scoop

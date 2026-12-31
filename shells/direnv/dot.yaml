@@ -1,2 +1,8 @@
 darwin:
   installs: brew install direnv
+
+windows:
+  installs:
+    cmd: scoop install direnv
+    depends:
+      - /pkg/scoop

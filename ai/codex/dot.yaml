@@ -3,3 +3,12 @@ global:
     # Kept as a reference template (not symlinked) because Codex writes machine-local runtime state to config.toml
     # config.toml: ~/.codex/config.toml
     rules: ~/.codex/rules
+
+darwin:
+  installs: brew install --cask codex
+
+windows:
+  installs:
+    cmd: scoop install codex
+    depends:
+      - /pkg/scoop

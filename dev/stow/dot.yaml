@@ -1,3 +1,6 @@
 darwin|linux:
   links:
     .stow-global-ignore: ~/.stow-global-ignore
+
+darwin:
+  installs: brew install stow

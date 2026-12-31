@@ -1,2 +1,8 @@
 windows:
-  installs: scoop install aria2
+  installs:
+    cmd: scoop install aria2
+    depends:
+      - /pkg/scoop
+
+darwin:
+  installs: brew install aria2

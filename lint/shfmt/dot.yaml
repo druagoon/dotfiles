@@ -4,3 +4,9 @@ global:
 
 darwin:
   installs: brew install shfmt
+
+windows:
+  installs:
+    cmd: scoop install shfmt
+    depends:
+      - /pkg/scoop

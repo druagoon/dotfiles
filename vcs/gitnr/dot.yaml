@@ -2,5 +2,8 @@ global:
   links:
     config/templates: ~/.config/gitnr/templates
 
-darwin:
-  installs: brew install gitnr
+darwin|windows:
+  installs:
+    cmd: cargo-binstall --no-confirm gitnr
+    depends:
+      - /pkg/cargo-binstall

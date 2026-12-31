@@ -1,3 +1,12 @@
 global:
   links:
     .autocorrectrc: ~/.autocorrectrc
+
+darwin:
+  installs: brew install autocorrect
+
+windows:
+  installs:
+    cmd: scoop install autocorrect
+    depends:
+      - /pkg/scoop

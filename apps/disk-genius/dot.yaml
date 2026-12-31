@@ -1,2 +1,5 @@
 windows:
-  installs: scoop install diskgenius
+  installs:
+    cmd: scoop install diskgenius
+    depends:
+      - /pkg/scoop

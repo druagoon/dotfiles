@@ -44,10 +44,6 @@ brew "cargo-update"
 brew "cmake"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
-# Spell checker for code
-brew "cspell"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Load/unload environment variables based on $PWD
@@ -124,6 +120,8 @@ brew "nexttrace"
 brew "nginx"
 # Port scanning utility for large networks
 brew "nmap"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
 # OpenBSD freely-licensed SSH connectivity tools
@@ -439,4 +437,5 @@ uv "marimo"
 uv "mbake"
 uv "uv-bump"
 npm "@cspell/dict-mime-types"
+npm "cspell"
 npm "prettier"

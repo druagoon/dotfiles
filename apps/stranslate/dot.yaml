@@ -1,2 +1,5 @@
 windows:
-  installs: scoop install stranslate
+  installs:
+    cmd: scoop install stranslate
+    depends:
+      - /pkg/scoop

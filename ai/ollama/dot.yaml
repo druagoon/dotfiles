@@ -1,3 +1,10 @@
 darwin:
   links:
     omz/plugins/lazydot-ollama: ~/.oh-my-zsh/custom/plugins/lazydot-ollama
+  installs: brew install ollama
+
+windows:
+  installs:
+    cmd: scoop install ollama
+    depends:
+      - /pkg/scoop

@@ -1,6 +1,10 @@
-windows:
-  installs: scoop install ffmpeg
-
 darwin:
   links:
     omz/plugins/lazydot-ffmpeg: ~/.oh-my-zsh/custom/plugins/lazydot-ffmpeg
+  installs: brew install ffmpeg
+
+windows:
+  installs:
+    cmd: scoop install ffmpeg
+    depends:
+      - /pkg/scoop

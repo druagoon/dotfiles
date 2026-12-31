@@ -1,3 +1,12 @@
 global:
   links:
     .vimrc: ~/.vimrc
+
+darwin:
+  installs: brew install vim
+
+windows:
+  installs:
+    cmd: scoop install vim
+    depends:
+      - /pkg/scoop

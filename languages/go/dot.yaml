@@ -2,6 +2,10 @@ darwin:
   links:
     omz/plugins/lazydot-go: ~/.oh-my-zsh/custom/plugins/lazydot-go
     omz/completions/_golang: ~/.oh-my-zsh/custom/completions/_golang
+  installs: brew install go
 
 windows:
-  installs: scoop install go
+  installs:
+    cmd: scoop install go
+    depends:
+      - /pkg/scoop

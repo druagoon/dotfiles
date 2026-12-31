@@ -1,3 +1,10 @@
 darwin:
   links:
     config/.yamlfmt.yaml: ~/.config/yamlfmt/yamlfmt.yaml
+  installs: brew install yamlfmt
+
+windows:
+  installs:
+    cmd: scoop install yamlfmt
+    depends:
+      - /pkg/scoop

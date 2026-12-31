@@ -2,3 +2,9 @@ global:
   links:
     config/cspell.config.yaml: ~/.config/cspell.config.yaml
     config/dictionaries: ~/.config/cspell/dictionaries
+
+darwin|windows:
+  installs:
+    cmd: npm install -g cspell @cspell/dict-mime-types && cspell link add @cspell/dict-mime-types
+    depends:
+      - /languages/node

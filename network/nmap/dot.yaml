@@ -2,4 +2,7 @@ darwin:
   installs: brew install nmap
 
 windows:
-  installs: scoop install nmap
+  installs:
+    cmd: scoop install nmap
+    depends:
+      - /pkg/scoop

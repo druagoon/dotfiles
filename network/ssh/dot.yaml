@@ -3,7 +3,12 @@ global:
     config: ~/.ssh/config
     config.d/public: ~/.ssh/config.d/public
 
-darwin|linux:
+darwin:
+  links:
+    config.d/defaults.unix.conf: ~/.ssh/config.d/defaults.conf
+  installs: brew install openssh
+
+linux:
   links:
     config.d/defaults.unix.conf: ~/.ssh/config.d/defaults.conf
 

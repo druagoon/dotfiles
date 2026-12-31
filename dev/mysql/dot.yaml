@@ -1,3 +1,10 @@
 darwin:
   links:
     omz/plugins/lazydot-mysql: ~/.oh-my-zsh/custom/plugins/lazydot-mysql
+  installs: brew install mysql-client@8.4
+
+windows:
+  installs:
+    cmd: scoop install mysql-shell
+    depends:
+      - /pkg/scoop

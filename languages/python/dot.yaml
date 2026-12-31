@@ -1,3 +1,9 @@
 darwin:
   links:
     omz/plugins/lazydot-python: ~/.oh-my-zsh/custom/plugins/lazydot-python
+
+darwin|windows:
+  installs:
+    cmd: uv python install
+    depends:
+      - /languages/uv

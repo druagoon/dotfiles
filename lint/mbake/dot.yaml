@@ -1,3 +1,9 @@
 global:
   links:
     .bake.toml: ~/.bake.toml
+
+darwin|windows:
+  installs:
+    cmd: uv tool install mbake
+    depends:
+      - /languages/uv

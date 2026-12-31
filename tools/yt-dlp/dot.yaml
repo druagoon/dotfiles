@@ -1,9 +1,12 @@
-windows:
-  links:
-    config/yt-dlp.conf: ~/AppData/Roaming/yt-dlp/config
-  installs: scoop install yt-dlp
-
 darwin:
   links:
     config/yt-dlp.conf: ~/.config/yt-dlp/config
   installs: brew install yt-dlp
+
+windows:
+  links:
+    config/yt-dlp.conf: ~/AppData/Roaming/yt-dlp/config
+  installs:
+    cmd: scoop install yt-dlp
+    depends:
+      - /pkg/scoop

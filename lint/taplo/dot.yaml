@@ -5,7 +5,12 @@ global:
 darwin:
   links:
     omz/plugins/lazydot-taplo: ~/.oh-my-zsh/custom/plugins/lazydot-taplo
+  installs: brew install taplo
 
 windows:
   links:
     pwsh/profile.d/taplo.ps1: ~/.config/powershell/profile.d/taplo.ps1
+  installs:
+    cmd: scoop install taplo
+    depends:
+      - /pkg/scoop

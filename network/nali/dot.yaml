@@ -6,4 +6,7 @@ darwin:
   installs: brew install nali
 
 windows:
-  installs: scoop install nali
+  installs:
+    cmd: scoop install nali
+    depends:
+      - /pkg/scoop

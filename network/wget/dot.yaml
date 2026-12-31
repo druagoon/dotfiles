@@ -1,3 +1,12 @@
 global:
   links:
     .wgetrc: ~/.wgetrc
+
+darwin:
+  installs: brew install wget
+
+windows:
+  installs:
+    cmd: scoop install wget
+    depends:
+      - /pkg/scoop

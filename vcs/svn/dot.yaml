@@ -1,3 +1,0 @@
-darwin:
-  links:
-    omz/plugins/lazydot-svn: ~/.oh-my-zsh/custom/plugins/lazydot-svn
