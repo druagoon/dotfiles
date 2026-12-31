@@ -1,4 +1,4 @@
-# lazydot-brew plugin
+# dot-brew plugin
 
 Personal Homebrew aliases layered on top of Oh My Zsh's built-in `brew` plugin.
 

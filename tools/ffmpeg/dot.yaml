@@ -1,6 +1,6 @@
 darwin:
   links:
-    omz/plugins/lazydot-ffmpeg: ~/.oh-my-zsh/custom/plugins/lazydot-ffmpeg
+    omz/plugins/dot-ffmpeg: ~/.oh-my-zsh/custom/plugins/dot-ffmpeg
   installs: brew install ffmpeg
 
 windows:

@@ -1,1 +1,0 @@
-# lazydot-mysql plugin

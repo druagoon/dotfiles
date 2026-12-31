@@ -38,10 +38,10 @@ function shellproxy {
             }
         }
         'enable' {
-            $proxyHost = if ($env:LAZYDOT_PROXY_HOST) { $env:LAZYDOT_PROXY_HOST } else { '127.0.0.1' }
-            $proxyPort = if ($env:LAZYDOT_PROXY_PORT) { $env:LAZYDOT_PROXY_PORT } else { '7890' }
+            $proxyHost = if ($env:DOT_PROXY_HOST) { $env:DOT_PROXY_HOST } else { '127.0.0.1' }
+            $proxyPort = if ($env:DOT_PROXY_PORT) { $env:DOT_PROXY_PORT } else { '7890' }
             $proxyUrl = "http://${proxyHost}:${proxyPort}"
-            $noProxy = if ($env:LAZYDOT_NO_PROXY) { $env:LAZYDOT_NO_PROXY } else { '127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12' }
+            $noProxy = if ($env:DOT_NO_PROXY) { $env:DOT_NO_PROXY } else { '127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12' }
 
             $env:HTTP_PROXY = $proxyUrl
             $env:HTTPS_PROXY = $proxyUrl
@@ -66,8 +66,8 @@ function shellproxy {
 
 # Auto-enable proxy before loading profile.d scripts when no proxy is configured and the port is reachable
 if (-not ($env:HTTP_PROXY -or $env:HTTPS_PROXY -or $env:ALL_PROXY -or $env:http_proxy -or $env:https_proxy -or $env:all_proxy)) {
-    $proxyHost = if ($env:LAZYDOT_PROXY_HOST) { $env:LAZYDOT_PROXY_HOST } else { '127.0.0.1' }
-    $proxyPort = if ($env:LAZYDOT_PROXY_PORT) { [int]$env:LAZYDOT_PROXY_PORT } else { 7890 }
+    $proxyHost = if ($env:DOT_PROXY_HOST) { $env:DOT_PROXY_HOST } else { '127.0.0.1' }
+    $proxyPort = if ($env:DOT_PROXY_PORT) { [int]$env:DOT_PROXY_PORT } else { 7890 }
     $tcp = [System.Net.Sockets.TcpClient]::new()
     try {
         if ($tcp.ConnectAsync($proxyHost, $proxyPort).Wait(100) -and $tcp.Connected) {

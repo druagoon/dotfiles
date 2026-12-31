@@ -1,6 +1,6 @@
 darwin:
   links:
-    omz/plugins/lazydot-python: ~/.oh-my-zsh/custom/plugins/lazydot-python
+    omz/plugins/dot-python: ~/.oh-my-zsh/custom/plugins/dot-python
 
 darwin|windows:
   installs:

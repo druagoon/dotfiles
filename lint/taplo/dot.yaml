@@ -4,7 +4,7 @@ global:
 
 darwin:
   links:
-    omz/plugins/lazydot-taplo: ~/.oh-my-zsh/custom/plugins/lazydot-taplo
+    omz/plugins/dot-taplo: ~/.oh-my-zsh/custom/plugins/dot-taplo
   installs: brew install taplo
 
 windows:

@@ -1,1 +1,0 @@
-# lazydot-git plugin

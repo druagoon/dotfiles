@@ -1,1 +1,0 @@
-# lazydot-conda plugin

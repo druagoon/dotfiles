@@ -13,10 +13,10 @@ shellproxy() {
             printf 'NO_PROXY=%s\n' "${NO_PROXY:-}"
             ;;
         "enable")
-            local host="${LAZYDOT_PROXY_HOST:-127.0.0.1}"
-            local port="${LAZYDOT_PROXY_PORT:-7890}"
+            local host="${DOT_PROXY_HOST:-127.0.0.1}"
+            local port="${DOT_PROXY_PORT:-7890}"
             local proxy_url="http://${host}:${port}"
-            local no_proxy_val="${LAZYDOT_NO_PROXY:-127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12}"
+            local no_proxy_val="${DOT_NO_PROXY:-127.0.0.1,::1,localhost,.local,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12}"
 
             export http_proxy="$proxy_url"
             export https_proxy="$proxy_url"
@@ -36,7 +36,7 @@ shellproxy() {
     esac
 }
 
-_lazydot_shellproxy() {
+_dot_shellproxy() {
     local cur="${COMP_WORDS[COMP_CWORD]}"
     if [[ $COMP_CWORD -eq 1 ]]; then
         # shellcheck disable=SC2207
@@ -46,7 +46,7 @@ _lazydot_shellproxy() {
     fi
 }
 
-complete -F _lazydot_shellproxy shellproxy
+complete -F _dot_shellproxy shellproxy
 
 # Enable proxy by default on shell startup (disabled on servers by default)
 # shellproxy enable

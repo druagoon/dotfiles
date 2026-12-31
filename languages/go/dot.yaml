@@ -1,6 +1,6 @@
 darwin:
   links:
-    omz/plugins/lazydot-go: ~/.oh-my-zsh/custom/plugins/lazydot-go
+    omz/plugins/dot-go: ~/.oh-my-zsh/custom/plugins/dot-go
     omz/completions/_golang: ~/.oh-my-zsh/custom/completions/_golang
   installs: brew install go
 

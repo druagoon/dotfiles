@@ -63,12 +63,12 @@ plugins=(
 
         # Load custom plugins if exists.
         omz_pre_load_plugins() {
-            # Required lazydot plugins
+            # Required dot plugins
             local required_plugins=(
-                lazydot-shell
-                lazydot-shellproxy
-                lazydot-go
-                lazydot-rust
+                dot-shell
+                dot-shellproxy
+                dot-go
+                dot-rust
             )
             local name plg
             for name in "${required_plugins[@]}"; do
@@ -78,8 +78,8 @@ plugins=(
                 omz_pre_load_plugin_consts "$name"
             done
 
-            # Collect other lazydot plugins
-            for plg in "$ZSH_CUSTOM_PLUGINS"/lazydot-*(N); do
+            # Collect other dot plugins
+            for plg in "$ZSH_CUSTOM_PLUGINS"/dot-*(N); do
                 if [[ -d "$plg" ]]; then
                     name="${plg##*/}"
                     if [[ ! " ${required_plugins[*]} " == *" $name "* ]]; then

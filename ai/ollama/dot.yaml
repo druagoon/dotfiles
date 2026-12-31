@@ -1,6 +1,6 @@
 darwin:
   links:
-    omz/plugins/lazydot-ollama: ~/.oh-my-zsh/custom/plugins/lazydot-ollama
+    omz/plugins/dot-ollama: ~/.oh-my-zsh/custom/plugins/dot-ollama
   installs: brew install ollama
 
 windows:

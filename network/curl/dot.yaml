@@ -5,5 +5,5 @@ global:
 
 darwin:
   links:
-    omz/plugins/lazydot-curl: ~/.oh-my-zsh/custom/plugins/lazydot-curl
+    omz/plugins/dot-curl: ~/.oh-my-zsh/custom/plugins/dot-curl
   installs: brew install curl

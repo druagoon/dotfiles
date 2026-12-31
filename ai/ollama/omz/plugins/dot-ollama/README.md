@@ -1,0 +1,1 @@
+# dot-ollama plugin

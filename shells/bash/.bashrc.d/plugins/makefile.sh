@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 
-_lazydot_make_completion() {
+_dot_make_completion() {
     local cur="${COMP_WORDS[COMP_CWORD]}"
     local targets
     targets="$(
@@ -15,7 +15,7 @@ _lazydot_make_completion() {
 }
 
 __init_makefile_completion() {
-    complete -F _lazydot_make_completion make
+    complete -F _dot_make_completion make
 }
 
 __init_makefile() {

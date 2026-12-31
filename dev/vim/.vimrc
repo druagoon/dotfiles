@@ -62,7 +62,7 @@ set statusline=%f\ %m%r%h%w%=%y\ [%{&fileencoding?&fileencoding:&encoding}][%{&f
 " Clear search highlight with Esc Esc in normal mode
 nnoremap <silent> <Esc><Esc> :nohlsearch<CR>
 
-augroup lazydot_vimrc
+augroup dot_vimrc
   autocmd!
   " Restore last cursor position when reopening a file
   autocmd BufReadPost *

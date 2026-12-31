@@ -1,6 +1,6 @@
 darwin:
   links:
-    omz/plugins/lazydot-mysql: ~/.oh-my-zsh/custom/plugins/lazydot-mysql
+    omz/plugins/dot-mysql: ~/.oh-my-zsh/custom/plugins/dot-mysql
   installs: brew install mysql-client@8.4
 
 windows:

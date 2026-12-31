@@ -4,4 +4,4 @@ global:
 
 darwin:
   links:
-    omz/plugins/lazydot-conda: ~/.oh-my-zsh/custom/plugins/lazydot-conda
+    omz/plugins/dot-conda: ~/.oh-my-zsh/custom/plugins/dot-conda

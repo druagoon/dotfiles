@@ -5,7 +5,7 @@ linux:
 darwin:
   links:
     config/uv.toml: ~/.config/uv/uv.toml
-    omz/plugins/lazydot-uv: ~/.oh-my-zsh/custom/plugins/lazydot-uv
+    omz/plugins/dot-uv: ~/.oh-my-zsh/custom/plugins/dot-uv
   installs: brew install uv
 
 windows:

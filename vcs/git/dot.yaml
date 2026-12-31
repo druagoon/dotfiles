@@ -7,7 +7,7 @@ global:
 
 darwin:
   links:
-    omz/plugins/lazydot-git: ~/.oh-my-zsh/custom/plugins/lazydot-git
+    omz/plugins/dot-git: ~/.oh-my-zsh/custom/plugins/dot-git
   installs: brew install git
 
 windows:

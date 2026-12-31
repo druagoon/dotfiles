@@ -4,6 +4,6 @@ global:
 
 darwin:
   links:
-    omz/plugins/lazydot-rust: ~/.oh-my-zsh/custom/plugins/lazydot-rust
+    omz/plugins/dot-rust: ~/.oh-my-zsh/custom/plugins/dot-rust
     omz/completions/_cargo: ~/.oh-my-zsh/custom/completions/_cargo
     omz/completions/_rustup: ~/.oh-my-zsh/custom/completions/_rustup

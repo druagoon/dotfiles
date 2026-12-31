@@ -1,7 +1,7 @@
 darwin:
   links:
-    omz/plugins/lazydot-shell: ~/.oh-my-zsh/custom/plugins/lazydot-shell
-    omz/plugins/lazydot-shellproxy: ~/.oh-my-zsh/custom/plugins/lazydot-shellproxy
+    omz/plugins/dot-shell: ~/.oh-my-zsh/custom/plugins/dot-shell
+    omz/plugins/dot-shellproxy: ~/.oh-my-zsh/custom/plugins/dot-shellproxy
     .zsh: ~/.zsh
     .zprofile: ~/.zprofile
     .zshenv: ~/.zshenv
