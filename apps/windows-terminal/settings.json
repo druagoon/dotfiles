@@ -37,7 +37,7 @@
     {
         "defaults":
         {
-            "colorScheme": "Dracula",
+            "colorScheme": "One Half Dark",
             "cursorShape": "underscore",
             "font":
             {
@@ -54,7 +54,7 @@
                 "name": "\u547d\u4ee4\u63d0\u793a\u7b26"
             },
             {
-                "colorScheme": "Dracula",
+                "colorScheme": "One Half Dark",
                 "commandline": "\"C:\\Program Files\\PowerShell\\7\\pwsh.exe\" -NoProfileLoadTime",
                 "cursorShape": "underscore",
                 "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
@@ -75,10 +75,9 @@
                 "source": "Git"
             },
             {
-                "guid": "{5fb123f1-af88-5b5c-8953-d14a8def1978}",
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
                 "hidden": false,
-                "name": "PowerShell 7",
-                "source": "Windows.Terminal.PowershellCore"
+                "name": "Windows PowerShell"
             }
         ]
     },

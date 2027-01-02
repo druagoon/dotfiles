@@ -7,11 +7,14 @@ My dotfiles for configuring the development environment, managed by [rotz](https
 **Table of Contents**
 
 - [Prerequisites](#prerequisites)
-  - [Enpass (Optional)](#enpass-optional)
-  - [Clash Verge Rev](#clash-verge-rev)
-  - [iTerm2 (Optional)](#iterm2-optional)
+	- [Enpass (Optional)](#enpass-optional)
+	- [Clash Verge Rev](#clash-verge-rev)
+	- [iTerm2 (Optional)](#iterm2-optional)
 - [Directory Structure](#directory-structure)
 - [Installation](#installation)
+	- [macOS](#macos)
+	- [Windows](#windows)
+	- [Environment Variables](#environment-variables)
 - [Initialization](#initialization)
 
 ## Prerequisites
@@ -51,25 +54,41 @@ Within each module, common integration and configuration files follow these conv
 
 ## Installation
 
+### macOS
+
 Run the bootstrap script on macOS to install Homebrew, clone this repository, install core dependencies (including `rotz`), configure Homebrew Zsh, Oh My Zsh, and Rust via `rustup`:
 
 ```shell
 curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/main/install.sh | bash
 ```
 
-Supported environment variables:
+When running over a pipe, pass environment variables to `bash`:
+
+```shell
+curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/main/install.sh | PROXY_ADDR=127.0.0.1:7897 bash
+```
+
+### Windows
+
+Run the bootstrap script from a normal (non-elevated) PowerShell terminal to create `~/.ssh` (tightening NTFS ACLs on existing private keys), install core `winget` packages (`Git.Git`, `Microsoft.PowerShell`, `gerardog.gsudo`), install Scoop with the `extras` and `volllly` buckets, clone this repository, install core Scoop packages (`aria2`, `rotz`, `scoop-completion`, `sfsu`, `starship`, `posh-git`, `uv`), and sync `.venv`:
+
+```powershell
+irm https://raw.githubusercontent.com/druagoon/dotfiles/main/install.ps1 | iex
+```
+
+To pass environment variables when running over a pipe, set them before invoking the script:
+
+```powershell
+$env:PROXY_ADDR = '127.0.0.1:7890'; irm https://raw.githubusercontent.com/druagoon/dotfiles/main/install.ps1 | iex
+```
+
+### Environment Variables
 
 | Variable              | Default                                | Description                                                                                         |
 | --------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `DOTFILES_ROOT`       | `~/.dotfiles`                          | Local path where the repository is cloned.                                                          |
 | `DOTFILES_GIT_REMOTE` | `https://github.com/druagoon/dotfiles` | Git remote URL used when cloning the repository.                                                    |
 | `PROXY_ADDR`          | `127.0.0.1:7890`                       | `host:port` auto-probed when no standard proxy env var is set; set to `""` to disable auto-probing. |
-
-When running over a pipe, pass environment variables to `bash`:
-
-```shell
-curl -fsSL https://raw.githubusercontent.com/druagoon/dotfiles/main/install.sh | PROXY_ADDR=127.0.0.1:7897 bash
-```
 
 ## Initialization
 

@@ -331,7 +331,8 @@ setup_python() {
     fi
 
     if [[ ! -d "$DOTFILES_ROOT/.venv" ]]; then
-        uv sync --project "$DOTFILES_ROOT"
+        uv python install --directory "$DOTFILES_ROOT"
+        uv sync --frozen --project "$DOTFILES_ROOT"
         log_ok dotfiles-venv
     else
         log_skip dotfiles-venv
