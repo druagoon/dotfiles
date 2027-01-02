@@ -86,4 +86,16 @@ rotz install /pkg/uv /lint/cspell /vcs/gitnr
 ```
 
 On Windows, install PowerShell 7 before running `rotz install` because the repository uses `pwsh` to execute commands.
+
+For the stable Microsoft Store version of Windows Terminal, back up any existing `LocalState/settings.json` outside the link target before linking.
+
+```powershell
+rotz install /apps/windows-terminal
+rotz link /apps/windows-terminal
+```
+
+The installer registers [MesloLGS NF](https://github.com/romkatv/powerlevel10k-media) for the current user.
+After a fresh font installation, sign out and back in to load the fonts.
+If Windows denies symbolic link creation and both paths are on the same volume, use `rotz link --link-type hard /apps/windows-terminal`.
+Recreate a hard link if Git or Windows Terminal replaces either file instead of editing it in place.
 On macOS, sign in to the Mac App Store before installing Enpass.

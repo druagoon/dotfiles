@@ -1,0 +1,5 @@
+windows:
+  links:
+    settings.json: '{{ dirs.base.data_local }}/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json'
+  installs: >-
+    & '{{ config.dotfiles }}/{{ name }}/install-fonts.ps1'
