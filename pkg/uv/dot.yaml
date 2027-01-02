@@ -11,6 +11,7 @@ darwin:
 windows:
   links:
     config/uv.toml: ~/AppData/Roaming/uv/uv.toml
+    pwsh/profile.d/uv.ps1: ~/.config/powershell/profile.d/uv.ps1
   installs:
     cmd: scoop install uv
     depends:
