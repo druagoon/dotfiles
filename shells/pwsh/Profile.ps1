@@ -16,6 +16,10 @@ $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Set-Content:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Add-Content:Encoding'] = 'utf8'
 
+if (Get-Module -Name PSReadLine) {
+    Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+}
+
 function shellproxy {
     param (
         [ValidateSet('show', 'enable', 'disable')]
