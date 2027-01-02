@@ -16,8 +16,65 @@ $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Set-Content:Encoding'] = 'utf8'
 $PSDefaultParameterValues['Add-Content:Encoding'] = 'utf8'
 
-if (Get-Module -Name PSReadLine) {
-    Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+& {
+    if (-not (Get-Module -Name PSReadLine)) { return }
+
+    $fzfPath = Get-Command fzf.exe -CommandType Application -ErrorAction Ignore |
+        Select-Object -First 1 -ExpandProperty Source
+    if (-not $fzfPath) {
+        Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+        return
+    }
+
+    $complete = {
+        $line = $null
+        $cursor = 0
+        [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+        $result = TabExpansion2 $line $cursor
+        $items = $result.CompletionMatches
+        if (!$items.Count) { return }
+
+        $index = 0
+        if ($items.Count -gt 1) {
+            # Keep display text separate from the exact (possibly quoted) insertion.
+            $width = [Math]::Min(32, ($items.ListItemText | Measure-Object -Property Length -Maximum).Maximum)
+            $rows = for ($i = 0; $i -lt $items.Count; $i++) {
+                $item = $items[$i]
+                $label = $item.ListItemText -replace '[\r\n\t]+', ' '
+                $tip = $item.ToolTip -replace '\s+', ' '
+                if ($tip -eq $label -or $tip -eq $item.CompletionText) { $tip = '' }
+                "$i`t$($label.PadRight($width))  $tip"
+            }
+
+            # Let fzf inherit the terminal's stderr for inline rendering on Windows.
+            $start = [Diagnostics.ProcessStartInfo]@{
+                FileName = $fzfPath
+                Arguments = '--height=~40% --min-height=3 --layout=reverse --info=inline --delimiter=\t --with-nth=2.. --accept-nth=1 --no-multi --no-wrap --bind=tab:down,shift-tab:up --cycle'
+                UseShellExecute = $false
+                RedirectStandardInput = $true
+                RedirectStandardOutput = $true
+                StandardInputEncoding = [Text.UTF8Encoding]::new($false)
+            }
+            $fzf = [Diagnostics.Process]::Start($start)
+            try {
+                $fzf.StandardInput.WriteLine(($rows -join [Environment]::NewLine))
+                $fzf.StandardInput.Close()
+                $choice = $fzf.StandardOutput.ReadToEnd()
+                $fzf.WaitForExit()
+                if ($fzf.ExitCode -in 1, 130) { return }
+                if ($fzf.ExitCode -ne 0) { throw "fzf exited with code $($fzf.ExitCode)" }
+                $index = [int]::Parse($choice)
+            }
+            finally {
+                $fzf.Dispose()
+            }
+        }
+
+        [Microsoft.PowerShell.PSConsoleReadLine]::Replace(
+            $result.ReplacementIndex, $result.ReplacementLength, $items[$index].CompletionText
+        )
+    }.GetNewClosure()
+    Set-PSReadLineKeyHandler -Key Tab -BriefDescription FuzzyComplete -ScriptBlock $complete
 }
 
 function shellproxy {
